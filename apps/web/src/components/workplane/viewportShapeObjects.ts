@@ -2265,11 +2265,26 @@ export function syncCadFaceLayer(state: ThreeState | null, pick: CadFacePick | n
   cadFacePickLayerMesh(state, pick);
   const layer = state.cadFaceLayer;
   if (!layer) return;
-  disposeChildren(layer);
   const { color, picked, hover } = cadFaceHighlightColor(pick.bodyColor, theme);
+  // The chosen faces stay drawn as they are while only the face under the pointer changes: before, every hover change
+  // took them down and went through all triangles again to put them back (Antigravity round 37).
+  const selectedKey = `${color}|${picked}|${pick.selectedFaceIds.join(",")}`;
+  const kept = layer.children.find((child) =>
+    child.userData.cadFaceRole === "selected"
+    && child.userData.cadFaceKey === selectedKey
+    && child.userData.cadFacePositions === pick.positions
+    && child.userData.cadFaceIndices === pick.indices
+    && child.userData.cadFaceTriangles === pick.triangleFaces
+    && child.userData.cadFaceSection === (state.sectionPlane ?? null));
+  for (const child of [...layer.children]) {
+    if (child === kept) continue;
+    layer.remove(child);
+    disposeObject(child);
+  }
   const highlight = (faceIds: number[], opacity: number, renderOrder: number) => {
+    if (faceIds.length === 0) return null;
     const corners = cadFaceHighlightPositions(pick.positions, pick.indices, pick.triangleFaces, faceIds);
-    if (corners.length === 0) return;
+    if (corners.length === 0) return null;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(corners, 3));
     const mesh = new THREE.Mesh(
@@ -2290,8 +2305,19 @@ export function syncCadFaceLayer(state: ThreeState | null, pick: CadFacePick | n
     mesh.renderOrder = renderOrder;
     mesh.raycast = () => undefined;
     layer.add(mesh);
+    return mesh;
   };
-  highlight(pick.selectedFaceIds, picked, 960);
+  if (!kept) {
+    const selected = highlight(pick.selectedFaceIds, picked, 960);
+    if (selected) {
+      selected.userData.cadFaceRole = "selected";
+      selected.userData.cadFaceKey = selectedKey;
+      selected.userData.cadFacePositions = pick.positions;
+      selected.userData.cadFaceIndices = pick.indices;
+      selected.userData.cadFaceTriangles = pick.triangleFaces;
+      selected.userData.cadFaceSection = state.sectionPlane ?? null;
+    }
+  }
   if (hoverFaceId !== null && !pick.selectedFaceIds.includes(hoverFaceId)) highlight([hoverFaceId], hover, 961);
   layer.visible = layer.children.length > 0;
   state.needsRender = true;

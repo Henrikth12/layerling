@@ -2885,12 +2885,16 @@ export function SketchWorkspace({
     return points.map((point) => ({ x: Number(point.x.toFixed(4)) || 0, z: Number(point.z.toFixed(4)) || 0 }));
   }, [partsHidden, referenceFootprints, referenceShapes, referenceSlices]);
   // Where construction lines cross other lines (#229): a point snaps there like to a corner of a body underneath.
+  // While a selection moves these are not used (it snaps through moveSnap, worked out as the move starts, and the
+  // ring on a snapped point is not drawn), so they stay as the sketch was instead of being worked out again at
+  // every pointer move: 8 ms a move on a sketch of 2,000 points, 36 ms on one of 9,600 (Antigravity round 37).
+  const snapSourceProfile = pointerAction?.kind === "move-selection" ? profile : displayProfile;
   const crossingSnapPoints = useMemo(
-    () => constructionCrossings(displayProfile).map((point) => ({ x: Number(point.x.toFixed(4)) || 0, z: Number(point.z.toFixed(4)) || 0 })),
-    [displayProfile],
+    () => constructionCrossings(snapSourceProfile).map((point) => ({ x: Number(point.x.toFixed(4)) || 0, z: Number(point.z.toFixed(4)) || 0 })),
+    [snapSourceProfile],
   );
   // The middles of the sketch's own lines and the centres of its circles (#624).
-  const ownSnapPoints = useMemo(() => sketchSnapPoints(displayProfile), [displayProfile]);
+  const ownSnapPoints = useMemo(() => sketchSnapPoints(snapSourceProfile), [snapSourceProfile]);
   const snapTargets = useMemo(() => [...referenceSnapPoints, ...crossingSnapPoints, ...ownSnapPoints], [crossingSnapPoints, ownSnapPoints, referenceSnapPoints]);
   const hoverOnReference = hover ? snapTargets.some((point) => point.x === hover.x && point.z === hover.z) : false;
   // What the middle of a moved selection snaps to (#1236), worked out once as the move starts.
