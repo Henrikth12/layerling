@@ -2318,6 +2318,12 @@ export function WorkplaneViewport({
   // Buttons of the view bar the person took out in the settings (Discussion #2645).
   const viewBarHidden = useViewBarHidden();
   const barShows = (...ids: string[]) => ids.some((id) => !viewBarHidden.has(id));
+  // The group of the workplane buttons has something to show only if one of its buttons is both ticked and there to be drawn.
+  const workplaneButtonsShown =
+    barShows("workplane", "lookOntoWorkplane") ||
+    (Boolean(onToggleFaceSketchTool) && barShows("faceSketch")) ||
+    (Boolean(onSketchFromOutline) && barShows("outlineSketch")) ||
+    (!placementWorkplaneIsBase(placementWorkplane) && ((Boolean(onToggleWorkplaneHidden) && barShows("workplaneVisible")) || barShows("workplaneReset")));
   const platesSwitchLabel = faceWorkplaneShown
     ? t(workplaneLayerHidden ? "camera.showBuildPlate" : "camera.hideBuildPlate")
     : t(workplaneLayerHidden ? "camera.showWorkplane" : "camera.hideWorkplane");
@@ -10162,15 +10168,21 @@ export function WorkplaneViewport({
   }, [closeMeasureTools]);
 
   // Neither bar there for the measuring tools: none of them stays in hand without a button to put it down.
-  const measureToolsShown = viewBars.measureBar || viewBars.viewBar;
+  // A measuring tool or the section view taken out of the view bar in the settings goes the same way (Discussion #2645).
+  const measureToolsShown = viewBars.measureBar || (viewBars.viewBar && !viewBarHidden.has("tape") && !viewBarHidden.has("cornerRuler") && !viewBarHidden.has("protractor"));
+  const sectionShown = viewBars.viewBar ? !viewBarHidden.has("section") : viewBars.measureBar;
   useEffect(() => {
     if (measureToolsShown) return;
     closeMeasureTools();
     cornerRulerModeRef.current = false;
     setCornerRulerMode(false);
-    setSectionMeasureMode(false);
-    setSectionSettings((prev) => (prev.enabled ? { ...prev, enabled: false } : prev));
   }, [closeMeasureTools, measureToolsShown]);
+  useEffect(() => {
+    if (sectionShown) return;
+    setSectionMeasureMode(false);
+    setSectionViewOpen(false);
+    setSectionSettings((prev) => (prev.enabled ? { ...prev, enabled: false } : prev));
+  }, [sectionShown]);
 
   // A folded view bar opened by the mouse over its arrow folds again when the mouse leaves it, unless a tool of it is in use (#1552).
   const cameraBarPeek = useCameraBarPeek({
@@ -11074,9 +11086,11 @@ export function WorkplaneViewport({
       ) : null}
     </div>
   );
+  // In the view bar each measuring tool has its own tick in the settings; in the bar of their own they are all there (Discussion #2645).
+  const measureShows = (id: string) => viewBars.measureBar || !viewBarHidden.has(id);
   const measureGroup = (
     <div className="camera-group">
-    <div className="tape-control-group">
+    {measureShows("tape") ? <div className="tape-control-group">
       <button
         className={`tape-trigger ${tapeToolsOpen ? "active" : ""}`}
         aria-label={t("camera.tapeTools")}
@@ -11111,8 +11125,8 @@ export function WorkplaneViewport({
           <GuideHelpLink section="tapeMeasure" className="tape-popover-help" iconSize={20} strokeWidth={2.25} />
         </MovableTapePanel>
       ) : null}
-    </div>
-    <div className="corner-ruler-control-group">
+    </div> : null}
+    {measureShows("cornerRuler") ? <div className="corner-ruler-control-group">
       <button
         className={cornerRulerMode ? "active" : ""}
         aria-label={t("camera.cornerRulerTool")}
@@ -11123,8 +11137,8 @@ export function WorkplaneViewport({
       >
         <FramingSquareIcon size={24} strokeWidth={2.15} aria-hidden="true" />
       </button>
-    </div>
-    <div className="protractor-control-group">
+    </div> : null}
+    {measureShows("protractor") ? <div className="protractor-control-group">
       <button
         className={protractorOpen ? "active" : ""}
         aria-label={t("camera.protractor")}
@@ -11153,7 +11167,7 @@ export function WorkplaneViewport({
           <GuideHelpLink section="protractor" className="tape-popover-help" iconSize={20} strokeWidth={2.25} />
         </MovableProtractorPanel>
       ) : null}
-    </div>
+    </div> : null}
     </div>
   );
 
@@ -11244,7 +11258,7 @@ export function WorkplaneViewport({
               </button>
             ) : null}
             </div> : null}
-            {barShows("projection", "secondView", "scrollbars") ? <div className="camera-group">
+            {barShows("projection", "scrollbars") || (secondViewSupported && barShows("secondView")) ? <div className="camera-group">
             {barShows("projection") ? <button
               className={orthographicView ? "active" : ""}
               aria-label={t("camera.orthographic")}
@@ -11280,7 +11294,7 @@ export function WorkplaneViewport({
               <ViewScrollbarsIcon size={24} strokeWidth={2.15} aria-hidden="true" />
             </button> : null}
             </div> : null}
-            {barShows("plates", "detail", "workplane", "faceSketch", "outlineSketch", "lookOntoWorkplane", "workplaneVisible", "workplaneReset", "section") ? <div className="camera-group">
+            {barShows("plates", "detail", "section") || workplaneButtonsShown ? <div className="camera-group">
             {barShows("plates") ? <div className="workplane-display-control-group">
               <button
                 className={workplaneLayerHidden ? "active" : ""}
@@ -11316,7 +11330,7 @@ export function WorkplaneViewport({
                 } },
               }}
             /> : null}
-            {barShows("workplane", "faceSketch", "outlineSketch", "lookOntoWorkplane", "workplaneVisible", "workplaneReset") ? <div className="workplane-control-group">
+            {workplaneButtonsShown ? <div className="workplane-control-group">
               {barShows("workplane") ? <button
                 className={workplaneMode && !faceSketchPick ? "active" : ""}
                 aria-label={t("camera.placeWorkplane")}
@@ -11383,7 +11397,7 @@ export function WorkplaneViewport({
             </div> : null}
             {barShows("section") ? sectionGroup : null}
             </div> : null}
-            {viewBars.measureBar || !barShows("tape") ? null : measureGroup}
+            {viewBars.measureBar || !barShows("tape", "cornerRuler", "protractor") ? null : measureGroup}
             {onNoteTool && onToggleNotes && barShows("note", "noteVisible") ? (
               <div className="camera-group note-control-group" role="group" aria-label={t("visibility.notes")}>
                 {barShows("note") ? <button

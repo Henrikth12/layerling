@@ -28,6 +28,8 @@ export const VIEW_BAR_BUTTONS = [
   { id: "workplaneReset", label: "camera.resetWorkplane" },
   { id: "section", label: "camera.sectionView" },
   { id: "tape", label: "camera.tapeTools" },
+  { id: "cornerRuler", label: "camera.cornerRulerTool" },
+  { id: "protractor", label: "camera.protractor" },
   { id: "note", label: "editor.tool.note" },
   { id: "noteVisible", label: "visibility.notes" },
 ] as const;
