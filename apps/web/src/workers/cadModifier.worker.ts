@@ -528,6 +528,7 @@ function reconstructMeshSolid(cad: OcctKernel, part: CadModifierMeshPart) {
       const restored = cad.fromBREP(kept.brep);
       if (cad.isSolid(restored) && cadShapeIsValid(cad, restored)) {
         if (kept.report) exactReports.push(kept.report);
+        if (kept.report && part.hole && part.positions) exactHoleMeshBuilt = true;
         if (kept.report ? facetedReport(kept.report) : facetedMeshSolid(cad, part, restored)) facetedMeshSolids += 1;
         return restored;
       }
@@ -539,6 +540,7 @@ function reconstructMeshSolid(cad: OcctKernel, part: CadModifierMeshPart) {
   const rebuilt = rebuiltMeshSolid(cad, part);
   const solid = rebuilt.solid;
   if (rebuilt.report) exactReports.push(rebuilt.report);
+  if (rebuilt.report && part.hole && part.positions) exactHoleMeshBuilt = true;
   if (rebuilt.report ? facetedReport(rebuilt.report) : facetedMeshSolid(cad, part, solid)) facetedMeshSolids += 1;
   if (key !== null) {
     try {
@@ -599,6 +601,8 @@ let exactReports: CadModifierExactReport[] = [];
  * rebuilds existed (#2646: the cones of ten countersinks came out of the cut with ellipse rims and a handful of triangles).
  */
 let facetedHolesTry = false;
+/** Whether the last reconstruction cut with a hole it rebuilt exactly from a mesh: only then facets are another way. */
+let exactHoleMeshBuilt = false;
 /** Facets are a face each: a body cut that way is taken up to this many faces (ten countersinks came to 896). */
 const FACETED_HOLES_MAX_FACES = 3000;
 /**
@@ -931,6 +935,7 @@ function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guarded
   // Each try counts its own parts: a retry after releaseSession rebuilds them all again (Antigravity round 33).
   exactReports = [];
   facetedMeshSolids = 0;
+  exactHoleMeshBuilt = false;
   // A hole on its own, or a group of holes only, is the body to treat itself (#1055): it stays a
   // hole in the scene, and here it is built like a solid.
   const holesOnly = parts.length > 0 && parts.every((part) => part.hole);
@@ -975,34 +980,45 @@ function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guarded
  */
 function reconstructPartsWithFallback(cad: OcctKernel, parts: CadModifierMeshPart[]) {
   const first = reconstructPartsWithExactFallback(cad, parts);
-  const holes = parts.filter((part) => part.hole && part.positions && part.indices);
-  if (holes.length === 0 || exactRequested || cad.subShapeCount(first, "face") > 400) return first;
-  const copies: ShapeHandle[] = [];
+  // Only a hole rebuilt exactly from a mesh can be cut as facets instead.
+  if (!exactHoleMeshBuilt || exactRequested || cad.subShapeCount(first, "face") > 400) return first;
   const openIn = (body: ShapeHandle) => {
     const copy = cad.copy(body);
-    copies.push(copy);
-    return openMeshEdges(cad, copy);
+    try {
+      return openMeshEdges(cad, copy);
+    } finally {
+      releaseHandles(cad, [copy]);
+    }
   };
+  let firstBrep: string;
   try {
     // A few stray open edges are the kernel's (#2195); more say the cut left faces that do not mesh to meet (#2646).
     if (openIn(first) <= 4) return first;
-    const keptReports = exactReports;
-    const keptFaceted = facetedMeshSolids;
-    facetedHolesTry = true;
-    try {
-      const second = reconstructPartsWithExactFallback(cad, parts);
-      if (cadShapeIsValid(cad, second) && cad.subShapeCount(second, "face") <= FACETED_HOLES_MAX_FACES && openIn(second) <= 4) return second;
-    } catch (error) {
-      if (isFatalKernelFault(error)) throw error;
-    } finally {
-      facetedHolesTry = false;
-    }
+    firstBrep = storedBrep(cad, first);
+  } catch (error) {
+    if (isFatalKernelFault(error)) throw error;
+    return first;
+  }
+  const keptReports = exactReports;
+  const keptFaceted = facetedMeshSolids;
+  // The second try may clear the whole session (a group that needs its second way), so neither body is kept alive across
+  // it: the first as its BREP, the one taken as its BREP again, and the session is cleared before the result is put back.
+  facetedHolesTry = true;
+  let taken: string | null = null;
+  try {
+    const second = reconstructPartsWithExactFallback(cad, parts);
+    if (cadShapeIsValid(cad, second) && cad.subShapeCount(second, "face") <= FACETED_HOLES_MAX_FACES && openIn(second) <= 4) taken = storedBrep(cad, second);
+  } catch (error) {
+    if (isFatalKernelFault(error)) throw error;
+  } finally {
+    facetedHolesTry = false;
+  }
+  if (taken === null) {
     exactReports = keptReports;
     facetedMeshSolids = keptFaceted;
-    return first;
-  } finally {
-    releaseHandles(cad, copies);
   }
+  releaseSession(cad);
+  return cad.fromBREP(taken ?? firstBrep);
 }
 
 function reconstructPartsWithExactFallback(cad: OcctKernel, parts: CadModifierMeshPart[]) {
