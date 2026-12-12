@@ -4282,7 +4282,7 @@ export function SketchWorkspace({
           }}
         />
       ) : null}
-      {selectedPoint && tool === "select" ? (
+      {selectedPoint && tool === "select" && !mirrorOpen ? (
         <div className="sketch-point-actions" aria-label={t("sketch.pointActions")}>
           {activeCornerDialog ? (
             cornerDialogContent
