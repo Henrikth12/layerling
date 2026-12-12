@@ -1003,6 +1003,8 @@ function reconstructPartsWithFallback(cad: OcctKernel, parts: CadModifierMeshPar
   const keptFaceted = facetedMeshSolids;
   // The second try may clear the whole session (a group that needs its second way), so neither body is kept alive across
   // it: the first as its BREP, the one taken as its BREP again, and the session is cleared before the result is put back.
+  // The first pass's handles go before the second try, so the kernel never holds both passes at once (Antigravity round 38).
+  releaseSession(cad);
   facetedHolesTry = true;
   let taken: string | null = null;
   try {
@@ -1623,22 +1625,10 @@ async function bearbeiteAnfrage(request: CadModifierWorkerRequest, halter: { cad
           component = floored;
         }
         const floorThickness = floor ?? request.amount;
-        // The shelf ledge (#1663) goes in first, so the foot, the floor and the dividers come after it. Its top, so the
-        // dividers end level with it and a shelf plate lies on both.
+        // The shelf ledge (#1663). Its top, so the dividers end level with it and a shelf plate lies on both. It goes in
+        // after a stacking foot or a Gridfinity floor, measured from the floor they raise (Antigravity round 38): before
+        // them it lay a wall above the bottom, inside the raised floor, and narrowed the cavity the foot is cut from.
         let shelfTop: number | null = null;
-        if (request.shellShelf && request.shellShelf > 0) {
-          shelfTop = activeCad.getBoundingBox(component).ymin + floorThickness + clampShellShelfHeight(request.shellShelfHeight ?? DEFAULT_SHELL_SHELF_HEIGHT);
-          const open = shellOpenSides(request.shellOpenings);
-          // Open at the top the plates come in from above; open at the front or a side instead they slide in level (#2188).
-          const entry = shellShelfEntry(open);
-          if (!entry) throw new Error(SHELF_NEEDS_TOP_MESSAGE);
-          const levels = shellShelfLevels(request.shellShelf, request.shellShelfHeight ?? DEFAULT_SHELL_SHELF_HEIGHT, request.shellShelfCount, request.shellShelfSpacing, entry);
-          const shelved = entry === "top"
-            ? shellShelvesSolid(activeCad, component, levels, request.amount, request.shellShelfSlope === true, floorThickness)
-            : shellSideShelvesSolid(activeCad, component, levels, request.amount, request.shellShelfSlope === true, open, floorThickness);
-          if (shelved !== component) activeCad.release(component);
-          component = shelved;
-        }
         // Stacking first (the foot and the floor raised over it), then a Gridfinity floor on that floor, then dividers: only
         // for a body hollowed with its top open.
         const stack = request.shellStack && request.shellStack > 0 ? request.shellStack : 0;
@@ -1667,6 +1657,21 @@ async function bearbeiteAnfrage(request: CadModifierWorkerRequest, halter: { cad
           floorTop = bottom + lift + shellGridFloor(grid);
           if (floored !== component) activeCad.release(component);
           component = floored;
+        }
+        if (request.shellShelf && request.shellShelf > 0) {
+          const raisedFloorTop = stack || grid ? floorTop : null;
+          const shelfFloor = raisedFloorTop === null ? floorThickness : raisedFloorTop - activeCad.getBoundingBox(component).ymin;
+          shelfTop = activeCad.getBoundingBox(component).ymin + shelfFloor + clampShellShelfHeight(request.shellShelfHeight ?? DEFAULT_SHELL_SHELF_HEIGHT);
+          const open = shellOpenSides(request.shellOpenings);
+          // Open at the top the plates come in from above; open at the front or a side instead they slide in level (#2188).
+          const entry = shellShelfEntry(open);
+          if (!entry) throw new Error(SHELF_NEEDS_TOP_MESSAGE);
+          const levels = shellShelfLevels(request.shellShelf, request.shellShelfHeight ?? DEFAULT_SHELL_SHELF_HEIGHT, request.shellShelfCount, request.shellShelfSpacing, entry);
+          const shelved = entry === "top"
+            ? shellShelvesSolid(activeCad, component, levels, request.amount, request.shellShelfSlope === true, shelfFloor)
+            : shellSideShelvesSolid(activeCad, component, levels, request.amount, request.shellShelfSlope === true, open, shelfFloor);
+          if (shelved !== component) activeCad.release(component);
+          component = shelved;
         }
         // With a Gridfinity floor no dividers (its bins fill the cells): a design saved with both keeps its floor.
         if (dividers && !grid) {
