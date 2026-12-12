@@ -692,6 +692,8 @@ export const MESSAGES_RO: Partial<Record<MessageKey, string>> = {
   "workspace.gridLinesGrow": "Liniile grilei cresc la mărire",
   "workspace.gridLinesGrowHint": "Liniile grilei stau și pe platformă ca benzi care se îngroașă pe măsură ce mărești, ca în Tinkercad. Oprit, rămân late de un pixel la orice nivel de mărire, ca în schiță.",
   "workspace.showPlateLabelsHint": "Scrie numele proiectului pe platformă, iar când este aleasă o imprimantă, și numele imprimantei și volumul de printare.",
+  "workspace.warnBedOverhang": "Avertizează când corpurile nu încap în imprimantă",
+  "workspace.warnBedOverhangHint": "Arată mesajul când un corp iese din volumul de printare al imprimantei alese. Oprit, poți lăsa piese lângă placă fără întreruperi; exportul tot avertizează.",
   "workspace.showAxesHint": "Arată săgeți pentru X (roșu, spre dreapta), Y (verde, spre spate) și Z (albastru, în sus) în colțul stânga-față al platformei - în sensul în care cresc numerele. În schiță, cele două linii de zero preiau și ele aceste culori.",
   "workspace.edgeLines": "Linii de muchie pe toate corpurile",
   "workspace.edgeLinesHint": "Desenează un contur pe fiecare corp, ca să nu se confunde culorile închise între ele. Plasele (mesh) importate foarte mari sunt omise.",

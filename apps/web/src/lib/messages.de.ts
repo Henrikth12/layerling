@@ -701,6 +701,8 @@ export const MESSAGES_DE: Record<MessageKey, string> = {
   "workspace.gridLinesGrow": "Gitterlinien wachsen beim Zoomen",
   "workspace.gridLinesGrowHint": "Die Gitterlinien liegen auch als Bänder auf der Platte, die beim Hineinzoomen dicker werden, wie bei Tinkercad. Aus bleiben sie bei jedem Zoom einen Pixel breit, wie in der Skizze.",
   "workspace.showPlateLabelsHint": "Schreibt den Namen des Entwurfs und, wenn ein Drucker gewählt ist, seinen Namen und Bauraum auf die Platte.",
+  "workspace.warnBedOverhang": "Warnen, wenn Körper nicht in den Drucker passen",
+  "workspace.warnBedOverhangHint": "Zeigt die Meldung, wenn ein Körper den Bauraum des gewählten Druckers verlässt. Ausgeschaltet kannst du Teile ungestört neben der Platte ablegen; der Export warnt trotzdem.",
   "workspace.showAxesHint": "Zeigt am vorderen linken Eck der Platte Pfeile für X (rot, nach rechts), Y (grün, nach hinten) und Z (blau, nach oben) - so wie die Zahlen zählen. Auch in der Skizze bekommen die beiden Nulllinien diese Farben.",
   "workspace.edgeLines": "Kantenlinien an allen Körpern",
   "workspace.edgeLinesHint": "Zeichnet an jedem Körper eine Umrisslinie, damit dunkle Farben nicht ineinander verschwimmen. Sehr große importierte Netze bleiben ausgenommen.",

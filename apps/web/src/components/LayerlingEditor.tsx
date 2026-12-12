@@ -3854,7 +3854,7 @@ export function LayerlingEditor({
     setDismissedOverhangIds((current) => keepDismissedOverhangs(current, overhangs));
   }, [overhangs]);
   const shownOverhangs = useMemo(() => overhangs.filter((overhang) => !dismissedOverhangIds.has(overhang.shape.id)), [dismissedOverhangIds, overhangs]);
-  const overhangWarning = bedPrinter && shownOverhangs.length > 0 ? bedOverhangMessage(shownOverhangs, `${bedPrinter.vendor} ${bedPrinter.model}`) : null;
+  const overhangWarning = bedPrinter && workspaceSettings.warnBedOverhang && shownOverhangs.length > 0 ? bedOverhangMessage(shownOverhangs, `${bedPrinter.vendor} ${bedPrinter.model}`) : null;
   const dismissOverhangWarning = useCallback(() => {
     setDismissedOverhangIds((current) => new Set([...current, ...shownOverhangs.map((overhang) => overhang.shape.id)]));
   }, [shownOverhangs]);

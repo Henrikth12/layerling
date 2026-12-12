@@ -1755,6 +1755,12 @@ export function WorkspaceSettingsModal({
                     onChange={(showPlateLabels) => patchWorkspace({ showPlateLabels })}
                   />
                   <WorkspaceToggle
+                    label={t("workspace.warnBedOverhang")}
+                    description={t("workspace.warnBedOverhangHint")}
+                    checked={workspace.warnBedOverhang}
+                    onChange={(warnBedOverhang) => patchWorkspace({ warnBedOverhang })}
+                  />
+                  <WorkspaceToggle
                     label={t("workspace.gridLinesGrow")}
                     description={t("workspace.gridLinesGrowHint")}
                     checked={workspace.gridLinesGrow}

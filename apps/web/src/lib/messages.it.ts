@@ -696,6 +696,8 @@ export const MESSAGES_IT: Partial<Record<MessageKey, string>> = {
   "workspace.gridLinesGrow": "Le linee della griglia si ingrandiscono con lo zoom",
   "workspace.gridLinesGrowHint": "Come in Tinkercad, le linee della griglia si estendono anche sulla superficie del piano e diventano più spesse quando aumenti lo zoom. Se disattivata, mantengono lo spessore di un pixel a qualsiasi livello di zoom, come nello schizzo.",
   "workspace.showPlateLabelsHint": "Mostra il nome del progetto sul piano e, se è stata selezionata una stampante, anche il nome della stampante e il volume di stampa.",
+  "workspace.warnBedOverhang": "Avvisa quando i corpi non entrano nella stampante",
+  "workspace.warnBedOverhangHint": "Mostra il messaggio quando un corpo esce dal volume di stampa della stampante scelta. Disattivato puoi tenere pezzi accanto al piano senza disturbo; l'esportazione avvisa comunque.",
   "workspace.showAxesHint": "Mostra le frecce degli assi X (rosso, verso destra), Y (verde, verso il fondo) e Z (blu, verso l'alto) nell'angolo anteriore sinistro del piano, indicando il verso positivo delle coordinate. Anche nello schizzo le due linee dello zero prendono questi colori.",
   "workspace.edgeLines": "Linee dei bordi su tutti i corpi",
   "workspace.edgeLinesHint": "Disegna un contorno su ogni corpo, evitando che i colori scuri si confondano tra loro. I modelli importati con un numero molto elevato di triangoli vengono esclusi.",

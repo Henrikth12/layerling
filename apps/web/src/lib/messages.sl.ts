@@ -5978,6 +5978,8 @@ export const MESSAGES_SL: Partial<Record<MessageKey, string>> = {
   "edge.plateOverhang": "Ob mizi ta rob previsi do {angle}°, več kot {limit}°, ki se natisnejo brez podpor.",
   "workspace.showPlateLabels": "Napisi na plošči",
   "workspace.showPlateLabelsHint": "Na ploščo napiše ime projekta, ob izbranem tiskalniku pa še njegovo ime in velikost tiskalne površine.",
+  "workspace.warnBedOverhang": "Opozori, kadar telesa ne gredo v tiskalnik",
+  "workspace.warnBedOverhangHint": "Prikaže sporočilo, ko telo preseže tiskalni prostor izbranega tiskalnika. Izklopljeno lahko dele odlagaš ob plošči brez motenj; izvoz kljub temu opozori.",
   "guide.select.carry": "C pobere izbiro: ta se položi na ploskev pod kazalcem, tudi poševno, klik jo odloži (Esc jo zapusti). Nove oblike to naredijo same, ko jih premikaš nad telesom.",
   "shortcuts.carryOntoFace": "Poberi izbiro in jo odloži na ploskev (kot Cruise v Tinkercadu)",
   "shortcuts.sketchAngleSnap": "Med risanjem: pripni novo črto v korakih po 15°",

@@ -13,6 +13,7 @@ Tre ting skjer:
 
 - Arbeidsplanet får samme størrelse som utskriftsplaten.
 - I hjørnet av arbeidsplanet vises navnet på skriveren og byggevolumet. Hvis teksten er i veien, slår du den av med {{ui:workspace.showPlateLabels}} under {{ui:workspace.workplane}}; det gjelder også navnet på designet foran til venstre.
+- Vil du parkere deler ved siden av platen uten meldingen, slå av {{ui:workspace.warnBedOverhang}} under {{ui:workspace.workplane}}; eksporten advarer fortsatt.
 - layerling **varsler** når noe ikke får plass.
 
 De fleste skriverprofilene kommer fra OrcaSlicer. Hvis du heller vil jobbe uten skriver, velger du {{ui:workspace.printerNone}}. Du kan også stille inn størrelsen på arbeidsplanet for hånd.

@@ -692,6 +692,8 @@ export const MESSAGES_FI: Partial<Record<MessageKey, string>> = {
   "workspace.gridLinesGrow": "Ruudukon viivat paksuuntuvat lähennettäessä",
   "workspace.gridLinesGrowHint": "Ruudukon viivat ovat alustalla nauhoina, jotka paksuuntuvat lähennettäessä, kuten Tinkercadissa. Jos asetus on pois päältä, ne pysyvät yhden pikselin levyisinä kaikilla suurennoksilla, kuten luonnoksessa.",
   "workspace.showPlateLabelsHint": "Kirjoittaa tulostusalustalle suunnitelman nimen sekä tulostimen nimen ja tulostustilavuuden, kun tulostin on valittuna.",
+  "workspace.warnBedOverhang": "Varoita, kun kappaleet eivät mahdu tulostimeen",
+  "workspace.warnBedOverhangHint": "Näyttää ilmoituksen, kun kappale ylittää valitun tulostimen tulostustilavuuden. Pois päältä voit säilyttää osia levyn vieressä häiriöttä; vienti varoittaa silti.",
   "workspace.showAxesHint": "Näyttää nuolet akseleille X (punainen, oikealle), Y (vihreä, taakse) ja Z (sininen, ylös) tulostusalustan vasemmassa etukulmassa lukujen kasvusuunnan mukaisesti. Luonnoksessa myös molemmat nollaviivat saavat nämä värit.",
   "workspace.edgeLines": "Särmäviivat kaikissa kappaleissa",
   "workspace.edgeLinesHint": "Piirtää jokaiseen kappaleeseen ääriviivan, jotta tummat värit eivät sulaudu toisiinsa. Erittäin suuret tuodut verkot jätetään pois.",

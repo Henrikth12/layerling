@@ -13,6 +13,7 @@ summary: 选择自己的打印机，在部件放不下时收到警告，并正�
 
 - 工作平面采用打印床的尺寸。
 - 工作平面的角落会显示打印机名称及其构建体积。如果这些文字碍事，可以用 {{ui:workspace.showPlateLabels}} 将其关闭，该开关在 {{ui:workspace.workplane}} 下；位于左前方的设计名称也一样。
+- 想把零件放在平台旁而不出现提示，请在{{ui:workspace.workplane}}中关闭{{ui:workspace.warnBedOverhang}}；导出时仍会警告。
 - 部件放不下时，layerling 会**警告**。
 
 大多数打印机配置来自 OrcaSlicer。如果不想使用打印机，选择 {{ui:workspace.printerNone}}。也可以手动设置工作平面的尺寸。

@@ -906,6 +906,8 @@ export const MESSAGES_CS: Record<MessageKey, string> = {
   "workspace.gridLinesGrow": "Zesilovat čáry mřížky při přiblížení",
   "workspace.gridLinesGrowHint": "Čáry mřížky jsou na podložce vykreslené jako pásy, které při přiblížení zesilují, podobně jako v Tinkercadu. Po vypnutí zůstávají při každém přiblížení široké jeden pixel, stejně jako v náčrtu.",
   "workspace.showPlateLabelsHint": "Zobrazí na podložce název projektu a při výběru tiskárny i její název a tiskový prostor.",
+  "workspace.warnBedOverhang": "Varovat, když se tělesa do tiskárny nevejdou",
+  "workspace.warnBedOverhangHint": "Zobrazí zprávu, když těleso vyjede z tiskového prostoru zvolené tiskárny. Vypnuto můžeš odkládat díly vedle desky bez rušení; export přesto varuje.",
   "workspace.showAxesHint": "V levém předním rohu podložky zobrazí šipky os X (červená, doprava), Y (zelená, dozadu) a Z (modrá, nahoru), odpovídající souřadnicím. Ve skice mají tyto barvy i obě nulové linie.",
   "workspace.edgeLines": "Hrany všech těles",
   "workspace.edgeLinesHint": "Vykreslí obrys každého tělesa, aby tmavé barvy nesplývaly. Velmi rozsáhlé importované polygonové sítě se vynechávají.",

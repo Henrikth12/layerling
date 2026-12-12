@@ -13,6 +13,7 @@ Tiga perkara akan berlaku:
 
 - Satah kerja mengikut saiz plat cetakan.
 - Di penjuru satah kerja akan muncul nama pencetak dan isi padu binaannya. Jika tulisan itu mengganggu paparan, matikannya melalui {{ui:workspace.showPlateLabels}} di bawah {{ui:workspace.workplane}}; perkara yang sama berlaku untuk nama reka bentuk di bahagian kiri hadapan.
+- Untuk menyimpan bahagian di sebelah plat tanpa mesej, matikan {{ui:workspace.warnBedOverhang}} di bawah {{ui:workspace.workplane}}; eksport tetap memberi amaran.
 - layerling **memberi amaran** apabila sesuatu tidak muat.
 
 Kebanyakan profil pencetak berasal daripada OrcaSlicer. Jika anda lebih suka bekerja tanpa pencetak, pilih {{ui:workspace.printerNone}}. Anda juga boleh menetapkan saiz satah kerja secara manual.
