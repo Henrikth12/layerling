@@ -16,6 +16,7 @@ import { sphereTessellation } from "@/lib/sphereTessellation";
 import { roundSideCount } from "@/lib/roundSideCount";
 import { regularPolygonFootprintScale } from "@/lib/regularPolygonFootprint";
 import { groupDisplayMergeable, groupShowsPartColors } from "@/lib/groupColors";
+import { exportColorKey } from "@/lib/exportColors";
 import { gridfinityBuiltLabelColor, gridfinityLabelColor, gridfinityLetterMeshes } from "@/lib/gridfinityLetterColor";
 import { acceleratedRaycast, computeBoundsTree } from "three-mesh-bvh";
 import { findPatternPeriod, patternCopies, PATTERN_PERIOD_MIN, type StretchFill, type StretchOptions } from "@/lib/stretchPattern";
@@ -1016,8 +1017,10 @@ async function splitShapeHalves(shape: WorkplaneShape, plane: SplitPlaneArgs, cr
   const [rawPositive, rawNegative] = splitByPlaneClearOfFaces(solid, plane.normal, plane.position);
   created.push(rawPositive, rawNegative);
   const trimmedPositive = dropSplitSlivers(runtime, rawPositive);
+  // In the caller's list at once, so a failing second half does not leave the first one's pieces behind (Antigravity round 37).
+  created.push(...trimmedPositive.created);
   const trimmedNegative = dropSplitSlivers(runtime, rawNegative);
-  created.push(...trimmedPositive.created, ...trimmedNegative.created);
+  created.push(...trimmedNegative.created);
   const positive = trimmedPositive.solid;
   const negative = trimmedNegative.solid;
   if (
@@ -2473,7 +2476,7 @@ export function multicolorExportSolids(shape: WorkplaneShape): PartColorSolid[] 
     return [...letters, partColorSolid(cuboidsToMesh("bin", [bounds], 0, 0), shape.color)];
   }
   if (!showsOwnPartColors(shape)) return null;
-  const colors = new Set<string>();
+  const colors = new Map<string, string>();
   collectPartColors(shape, colors, true);
   if (colors.size < 2) return null;
   const meshes = partColorMeshes(shape);
@@ -2521,7 +2524,7 @@ export function exportColorOrder(source: readonly WorkplaneShape[]): string[] {
 export function resolvedExportColor(shape: WorkplaneShape | undefined): string | undefined {
   if (!shape) return undefined;
   if (!showsOwnPartColors(shape)) return shape.color;
-  const colors = new Set<string>();
+  const colors = new Map<string, string>();
   collectPartColors(shape, colors);
   return colors.size === 1 ? colors.values().next().value : shape.color;
 }
@@ -2530,7 +2533,7 @@ export function resolvedExportColor(shape: WorkplaneShape | undefined): string |
 function hasOwnFaceColors(shape: WorkplaneShape): boolean {
   if (shape.paint?.length || gridfinityBuiltLabelColor(shape)) return true;
   if (!showsOwnPartColors(shape)) return false;
-  const colors = new Set<string>();
+  const colors = new Map<string, string>();
   collectPartColors(shape, colors, true);
   return colors.size >= 2;
 }
@@ -2539,15 +2542,20 @@ function hasOwnFaceColors(shape: WorkplaneShape): boolean {
  * The colours a group shows, down through the groups and bundles inside it that show their parts' colours too; with
  * `paint`, its parts' paint as well (whether its faces take colours of their own, not the one colour it goes in).
  */
-function collectPartColors(shape: WorkplaneShape, into: Set<string>, paint = false) {
+function collectPartColors(shape: WorkplaneShape, into: Map<string, string>, paint = false) {
+  // Keyed as the file writers compare colours (#d41721 is #D41721), each kept as first spelled (Antigravity round 37).
+  const add = (color: string) => {
+    const key = exportColorKey(color) ?? color;
+    if (!into.has(key)) into.set(key, color);
+  };
   (shape.groupedShapes ?? []).filter((part) => !part.hole && !part.hidden).forEach((part) => {
     const letters = gridfinityBuiltLabelColor(part);
-    if (letters) into.add(letters);
+    if (letters) add(letters);
     if (showsOwnPartColors(part)) collectPartColors(part, into, paint);
     else {
-      into.add(part.color);
+      add(part.color);
       if (paint) part.paint?.forEach((stroke) => {
-        if (stroke.color) into.add(stroke.color);
+        if (stroke.color) add(stroke.color);
       });
     }
   });
@@ -4732,14 +4740,14 @@ function carriesImportedMesh(shape: WorkplaneShape): boolean {
  */
 /** Whether the solids among these show two colours or more and a bundle (or a group set to Multicolor) is among them. */
 function showsSeveralColors(shapes: WorkplaneShape[]): boolean {
-  const colors = new Set<string>();
+  const colors = new Map<string, string>();
   const solids = shapes.filter((shape) => !shape.hole && !shape.locked);
   // Only a bundle, or a group that was told to, keeps its colours through a cut: a plain group of several colours shows
   // one colour when cut, until Multicolor is switched on for it.
   if (!solids.some((shape) => showsOwnPartColors(shape) && (shape.groupOperation === "bundle" || shape.multicolor === true))) return false;
   // A locked part is no part of the cut, and #d41721 is #D41721.
   collectPartColors({ groupedShapes: solids } as WorkplaneShape, colors);
-  return new Set(Array.from(colors, (color) => color.toUpperCase())).size >= 2;
+  return colors.size >= 2;
 }
 
 function withMulticolorGroupsOpened(selection: WorkplaneShape[]): WorkplaneShape[] {

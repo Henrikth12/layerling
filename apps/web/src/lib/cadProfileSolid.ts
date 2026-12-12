@@ -808,7 +808,9 @@ function loftSolid(cad: OcctKernel, profile: CadModifierProfilePart, tolerance: 
   if (piecewiseLoftPossible(profile, tolerance)) {
     try {
       return piecewiseLoftSolid(cad, profile, tolerance);
-    } catch {
+    } catch (error) {
+      // A kernel out of memory cannot go on to the loft below (Antigravity round 37).
+      if (isKernelMemoryFault(error)) throw error;
       // Whatever the pieces do not close into: the loft through the whole wire below builds it.
     }
   }
