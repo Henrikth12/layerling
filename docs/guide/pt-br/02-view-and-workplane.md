@@ -84,6 +84,8 @@ Em mais detalhes:
 
 A pequena seta bem no topo da barra a recolhe se ela estiver no caminho. Esse mesmo botão, arrastado, move a barra para qualquer lugar do editor, também no esboço; um clique duplo a devolve ao lugar. A prévia 3D de um esboço revolucionado também se move pelo título do mesmo jeito.
 
+{{ui:workspace.viewBarButtons}} nas configurações tira da barra os botões que você nunca usa: uma marcação para cada botão, e {{ui:workspace.ribbonShowAll}} traz todos de volta. As teclas e a pesquisa de comandos continuam executando o que você tirou.
+
 Quando a vista não tem altura suficiente para a barra em uma coluna, ela fica em duas, para que nenhum botão termine abaixo da borda inferior. Controles maiores ({{ui:workspace.toolbarSize}}) precisam de mais altura; com {{ui:workspace.measureBar}} ativado, a barra tem três botões a menos e fica em uma coluna em uma vista mais baixa.
 
 Um projeto abre do jeito que você o deixou: o ângulo, o zoom e a posição da vista ficam guardados com ele neste navegador, então você continua de onde parou, inclusive depois de voltar à página inicial ou fechar a página. Um arquivo salvo (.lyl) leva a vista junto, então ele abre nela em outro lugar também. A vista não faz parte do histórico de desfazer.

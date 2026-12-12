@@ -6323,6 +6323,8 @@ export const MESSAGES_FR: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Retirez les groupes et boutons que vous n'utilisez pas et déplacez groupes et boutons avec leurs flèches : le premier d'une liste est le premier dans le ruban. Ce que vous retirez reste dans la recherche de commandes (Ctrl+K) et sur ses touches.",
   "workspace.ribbonButtonsInDesign": "Les boutons du ruban et tes favoris se règlent dans un design : ouvre-en un, puis cette section.",
   "workspace.ribbonShowAll": "Tout afficher",
+  "workspace.viewBarButtons": "Boutons de la barre de vue",
+  "workspace.viewBarButtonsHint": "Retirez les boutons que vous n'utilisez jamais. Les touches et la recherche de commandes les exécutent toujours.",
   "workspace.ribbonGroupShown": "Afficher ce groupe",
   "workspace.ribbonGroupCount": "{shown} sur {total} affichés",
   "workspace.ribbonGroupHidden": "Masqué",

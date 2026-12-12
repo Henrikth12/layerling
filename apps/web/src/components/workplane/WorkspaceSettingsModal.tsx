@@ -2,6 +2,7 @@
 
 import { GuideHelpLink } from "@/components/GuideHelpLink";
 import { RibbonButtonsSetting } from "@/components/workplane/RibbonButtonsSetting";
+import { ViewBarButtonsSetting } from "@/components/workplane/ViewBarButtonsSetting";
 import type { GuideSection } from "@/lib/guideLinks";
 import { MAX_OVERHANG_ANGLE, MIN_OVERHANG_ANGLE } from "@/lib/overhangLimits";
 import { ArchiveRestore, ArrowDownWideNarrow, Box as BoxIcon, ChevronDown, ChevronUp, Download, GripVertical, Grid3X3, History, MousePointer2, Palette, PanelTop, Plus, RotateCcw, Ruler, Search, Trash2, X, type LucideIcon } from "lucide-react";
@@ -1623,6 +1624,7 @@ export function WorkspaceSettingsModal({
                     </select>
                   </label>
                   <RibbonButtonsSetting />
+                  <ViewBarButtonsSetting />
                 </section>
               ) : null}
               {showsSection("measurement") ? (

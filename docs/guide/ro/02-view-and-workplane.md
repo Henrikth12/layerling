@@ -84,6 +84,8 @@ Mai în detaliu:
 
 Săgeata mică din capătul de sus al barei o ascunde dacă te încurcă. Același buton, tras, mută bara oriunde în editor, și într-o schiță; un dublu clic o pune la loc. Previzualizarea 3D a unei schițe revoluționate se mută în același fel, de titlul ei.
 
+{{ui:workspace.viewBarButtons}} din setări scoate din bară butoanele pe care nu le folosești niciodată: o bifă pentru fiecare buton, iar {{ui:workspace.ribbonShowAll}} le aduce înapoi pe toate. Tastele și căutarea de comenzi execută în continuare ce ai scos.
+
 Când vizualizarea nu este destul de înaltă pentru bară într-o singură coloană, bara se așază pe două, astfel încât niciun buton să nu ajungă sub marginea de jos. Controalele mai mari ({{ui:workspace.toolbarSize}}) au nevoie de mai multă înălțime; cu {{ui:workspace.measureBar}} pornit, bara este mai scurtă cu trei butoane și rămâne pe o singură coloană la o vizualizare mai joasă.
 
 Un proiect se deschide așa cum l-ai lăsat: unghiul, mărirea și poziția vizualizării sunt păstrate odată cu el în acest browser, așa că continui de unde ai rămas, și după ce ai apăsat Home sau ai închis pagina. Un fișier salvat (.lyl) poartă vizualizarea cu el, deci se deschide în ea și în altă parte. Vizualizarea nu face parte din istoricul de anulare.

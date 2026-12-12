@@ -6784,6 +6784,8 @@ export const MESSAGES_SL: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Odstrani skupine in gumbe, ki jih ne uporabljaš, in skupine ter gumbe premikaj z njihovimi puščicami: prvi na seznamu stoji v orodni vrstici prvi. Odstranjeno ostane v iskanju ukazov (Ctrl+K) in na svojih tipkah.",
   "workspace.ribbonButtonsInDesign": "Katere gumbe kaže orodna vrstica in priljubljene nastaviš v načrtu: odpri enega in nato to področje.",
   "workspace.ribbonShowAll": "Pokaži vse",
+  "workspace.viewBarButtons": "Gumbi v vrstici pogleda",
+  "workspace.viewBarButtonsHint": "Odstrani gumbe, ki jih nikoli ne uporabljaš. Tipke in iskanje ukazov jih še vedno zaženejo.",
   "workspace.ribbonGroupShown": "Pokaži to skupino",
   "workspace.ribbonGroupCount": "Vidnih {shown} od {total}",
   "workspace.ribbonGroupHidden": "Skrito",

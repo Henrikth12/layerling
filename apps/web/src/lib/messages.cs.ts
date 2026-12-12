@@ -6324,6 +6324,8 @@ export const MESSAGES_CS: Record<MessageKey, string> = {
   "workspace.ribbonButtonsHint": "Odeberte skupiny a tlačítka, které nepoužíváte, a skupiny i tlačítka přesouvejte jejich šipkami: první v seznamu stojí v pásu nástrojů jako první. Co odeberete, zůstane ve vyhledávání příkazů (Ctrl+K) a na svých klávesách.",
   "workspace.ribbonButtonsInDesign": "Která tlačítka pás nástrojů ukazuje a tvé oblíbené nastavíš v návrhu: otevři nějaký a pak tuto oblast.",
   "workspace.ribbonShowAll": "Zobrazit vše",
+  "workspace.viewBarButtons": "Tlačítka na liště pohledu",
+  "workspace.viewBarButtonsHint": "Odeberte tlačítka, která nikdy nepoužíváte. Klávesy a vyhledávání příkazů je dál spustí.",
   "workspace.ribbonGroupShown": "Zobrazit tuto skupinu",
   "workspace.ribbonGroupCount": "Zobrazeno {shown} z {total}",
   "workspace.ribbonGroupHidden": "Skryto",

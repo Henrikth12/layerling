@@ -6339,6 +6339,8 @@ export const MESSAGES_NL: Record<MessageKey, string> = {
   "workspace.ribbonButtonsHint": "Haal de groepen en knoppen weg die je niet gebruikt en verplaats groepen en knoppen met hun pijlen: de eerste in een lijst staat vooraan in het lint. Wat je weghaalt, blijft in het zoeken naar opdrachten (Ctrl+K) en op zijn toetsen.",
   "workspace.ribbonButtonsInDesign": "Welke knoppen het lint toont en je favorieten stel je in een ontwerp in: open er een en dan dit onderdeel.",
   "workspace.ribbonShowAll": "Alles tonen",
+  "workspace.viewBarButtons": "Knoppen in de weergavebalk",
+  "workspace.viewBarButtonsHint": "Haal de knoppen weg die je nooit gebruikt. De toetsen en het zoeken naar opdrachten voeren ze nog steeds uit.",
   "workspace.ribbonGroupShown": "Deze groep tonen",
   "workspace.ribbonGroupCount": "{shown} van {total} zichtbaar",
   "workspace.ribbonGroupHidden": "Verborgen",

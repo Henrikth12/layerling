@@ -6276,6 +6276,8 @@ export const MESSAGES_MS: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Keluarkan kumpulan dan butang yang tidak digunakan, dan susun semula menggunakan anak panah: item pertama dalam senarai akan berada paling awal pada reben. Item yang dikeluarkan masih tersedia dalam carian arahan (Ctrl+K) dan melalui kekuncinya.",
   "workspace.ribbonButtonsInDesign": "Butang yang dipaparkan reben dan kegemaran anda ditetapkan dalam reka bentuk: buka satu, kemudian bahagian ini.",
   "workspace.ribbonShowAll": "Paparkan semua",
+  "workspace.viewBarButtons": "Butang dalam bar pandangan",
+  "workspace.viewBarButtonsHint": "Keluarkan butang yang tidak pernah digunakan. Butang tersebut masih boleh dijalankan melalui kekunci dan carian arahan.",
   "workspace.ribbonGroupShown": "Paparkan kumpulan ini",
   "workspace.ribbonGroupCount": "{shown} daripada {total} dipaparkan",
   "workspace.ribbonGroupHidden": "Tersembunyi",

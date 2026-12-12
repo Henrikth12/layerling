@@ -84,6 +84,8 @@ Mer utförligt:
 
 Den lilla pilen högst upp på fältet fäller in det om det är i vägen. Samma knapp går att dra för att flytta vyfältet var som helst i redigeraren, även i skissläget; ett dubbelklick sätter tillbaka det. 3D-förhandsgranskningen i en rotationsskiss flyttas på samma sätt i sin rubrik.
 
+{{ui:workspace.viewBarButtons}} i inställningarna tar bort de knappar du aldrig använder från fältet: en bock för varje knapp, och {{ui:workspace.ribbonShowAll}} hämtar tillbaka alla. Tangenterna och kommandosökningen kör fortfarande det som du tog bort.
+
 När vyn inte är hög nog för fältet i en kolumn ställer sig fältet i två, så att ingen knapp hamnar under nederkanten. Större reglage ({{ui:workspace.toolbarSize}}) behöver mer höjd; med {{ui:workspace.measureBar}} påslaget är fältet tre knappar kortare och stannar i en kolumn även i en lägre vy.
 
 En design öppnas precis som du lämnade den: vinkel, zoom och position sparas med den i webbläsaren så att du fortsätter där du slutade, även efter att ha gått hem eller stängt sidan. En sparad `.lyl`-fil tar med sig vyn så att den öppnas likadant på andra håll. Vyn ingår inte i ångra-historiken.

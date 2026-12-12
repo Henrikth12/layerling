@@ -84,6 +84,8 @@ Dengan lebih terperinci:
 
 Anak panah kecil di bahagian paling atas bar menyembunyikannya jika ia menghalang. Butang yang sama, apabila diseret, menggerakkan bar ke mana-mana dalam editor, termasuk dalam lakaran; dwiklik mengembalikannya ke tempat asal. Pratonton 3D bagi lakaran putaran bergerak melalui tajuknya dengan cara yang sama.
 
+{{ui:workspace.viewBarButtons}} dalam tetapan mengeluarkan butang yang tidak pernah anda gunakan daripada bar: satu tanda untuk setiap butang, dan {{ui:workspace.ribbonShowAll}} mengembalikan semuanya. Kekunci dan carian arahan masih menjalankan apa yang telah dikeluarkan.
+
 Apabila paparan tidak cukup tinggi untuk bar dalam satu lajur, bar tersebut disusun dalam dua lajur, supaya tiada butang terkeluar di bawah pinggir bawah. Kawalan yang lebih besar ({{ui:workspace.toolbarSize}}) memerlukan lebih ketinggian; dengan {{ui:workspace.measureBar}} dihidupkan, bar lebih pendek tiga butang dan kekal dalam satu lajur pada paparan yang lebih rendah.
 
 Reka bentuk dibuka sebagaimana anda meninggalkannya: sudut, zum dan kedudukan paparan disimpan bersamanya dalam pelayar ini, jadi anda menyambung dari tempat anda berhenti, juga selepas pergi ke Laman Utama atau menutup halaman. Fail yang disimpan (.lyl) membawa paparan itu bersama, jadi ia turut dibuka dalam keadaan itu di tempat lain. Paparan bukan sebahagian daripada sejarah buat asal.

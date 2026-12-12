@@ -6282,6 +6282,8 @@ export const MESSAGES_HU: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Vedd ki azokat a csoportokat és gombokat, amelyeket nem használsz. A parancskeresőben (Ctrl+K) és a billentyűiken megmaradnak, és a szalag sorrendje nem változik.",
   "workspace.ribbonButtonsInDesign": "Hogy mely gombokat mutat a szalag, és a kedvenceidet egy tervben állítod be: nyiss meg egyet, majd ezt a részt.",
   "workspace.ribbonShowAll": "Összes megjelenítése",
+  "workspace.viewBarButtons": "Gombok a nézetsávban",
+  "workspace.viewBarButtonsHint": "Vedd ki azokat a gombokat, amelyeket sosem használsz. A billentyűk és a parancskereső továbbra is futtatják őket.",
   "workspace.ribbonGroupShown": "A csoport megjelenítése",
   "workspace.ribbonGroupCount": "{total}-ból {shown} látható",
   "workspace.ribbonGroupHidden": "Elrejtve",

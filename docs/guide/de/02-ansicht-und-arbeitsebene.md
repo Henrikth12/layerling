@@ -84,6 +84,8 @@ Genauer:
 
 Über den kleinen Pfeil ganz oben in der Leiste kannst du sie ausblenden, wenn sie stört. Derselbe Knopf, gezogen, verschiebt die Leiste an eine beliebige Stelle im Editor, auch in einer Skizze; ein Doppelklick stellt sie zurück. Die 3D-Vorschau einer gedrehten Skizze verschiebst du ebenso an ihrer Titelzeile.
 
+{{ui:workspace.viewBarButtons}} in den Einstellungen nimmt Knöpfe, die du nie brauchst, aus der Leiste: ein Haken für jeden Knopf, und {{ui:workspace.ribbonShowAll}} holt alle zurück. Die Tasten und die Befehlssuche führen weiter aus, was du herausgenommen hast.
+
 Ist die Ansicht für die Leiste in einer Spalte nicht hoch genug, stellt sie sich zweispaltig, damit kein Knopf unter den unteren Rand rutscht. Größere Bedienelemente ({{ui:workspace.toolbarSize}}) brauchen mehr Höhe; ist {{ui:workspace.measureBar}} eingeschaltet, ist die Leiste drei Knöpfe kürzer und bleibt auch auf einer niedrigeren Ansicht einspaltig.
 
 Ein Entwurf öffnet sich so, wie du ihn verlassen hast: Blickwinkel, Zoom und Ausschnitt der Ansicht bleiben mit ihm in diesem Browser erhalten, du machst also dort weiter, wo du aufgehört hast, auch nach „Home“ oder dem Schließen der Seite. Eine gespeicherte Datei (.lyl) nimmt die Ansicht mit, sie öffnet sich also auch anderswo darin. Die Ansicht gehört nicht zum Rückgängig-Verlauf.

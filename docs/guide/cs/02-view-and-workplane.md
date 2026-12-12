@@ -82,6 +82,8 @@ Podrobněji:
 
 Malá šipka úplně nahoře lištu skryje, pokud překáží.
 
+{{ui:workspace.viewBarButtons}} v nastavení odebere z lišty tlačítka, která nikdy nepoužíváte: u každého tlačítka je zaškrtávací políčko a {{ui:workspace.ribbonShowAll}} vrátí všechna zpět. Klávesy a vyhledávání příkazů dál spouštějí to, co jste odebrali.
+
 Když pohled není na lištu v jednom sloupci dost vysoký, postaví se lišta do dvou sloupců, aby žádné tlačítko nezmizelo pod spodním okrajem. Větší ovládací prvky ({{ui:workspace.toolbarSize}}) potřebují víc výšky; se zapnutým {{ui:workspace.measureBar}} je lišta o tři tlačítka kratší a zůstane v jednom sloupci i na nižším pohledu.
 
 Projekt se otevírá s naposledy použitým úhlem, přiblížením a polohou pohledu. Pokračujete tak na stejném místě i po návratu na přehled projektů či zavření stránky. Pohled se přenáší také v souboru `.lyl`. Není součástí historie kroků zpět.

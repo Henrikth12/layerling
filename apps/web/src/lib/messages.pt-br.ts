@@ -6315,6 +6315,8 @@ export const MESSAGES_PT_BR: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Tire os grupos e botões que você não usa e mude a ordem com as setas: o primeiro de cada lista fica primeiro na barra de opções. Os itens removidos continuam disponíveis na pesquisa de comandos (Ctrl+K) e pelos atalhos de teclado.",
   "workspace.ribbonButtonsInDesign": "Os botões da barra de opções e seus favoritos são escolhidos em um design: abra um e depois esta seção.",
   "workspace.ribbonShowAll": "Mostrar todos",
+  "workspace.viewBarButtons": "Botões da barra de visualização",
+  "workspace.viewBarButtonsHint": "Tire os botões que você nunca usa. As teclas e a pesquisa de comandos continuam executando esses botões.",
   "workspace.ribbonGroupShown": "Mostrar este grupo",
   "workspace.ribbonGroupCount": "Visíveis: {shown} de {total}",
   "workspace.ribbonGroupHidden": "Oculto",

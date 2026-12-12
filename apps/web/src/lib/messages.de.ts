@@ -6338,6 +6338,8 @@ export const MESSAGES_DE: Record<MessageKey, string> = {
   "workspace.ribbonButtonsHint": "Nimm Gruppen und Knöpfe heraus, die du nicht brauchst, und verschiebe Gruppen und Knöpfe mit ihren Pfeilen: der erste in einer Liste steht im Menüband ganz vorn. Was herausgenommen ist, bleibt in der Befehlssuche (Strg+K) und auf seinen Tasten.",
   "workspace.ribbonButtonsInDesign": "Welche Knöpfe das Menüband zeigt und deine Favoriten stellst du in einem Entwurf ein: öffne einen und dann diesen Bereich.",
   "workspace.ribbonShowAll": "Alle zeigen",
+  "workspace.viewBarButtons": "Knöpfe in der Ansichtsleiste",
+  "workspace.viewBarButtonsHint": "Nimm Knöpfe heraus, die du nie brauchst. Die Tasten und die Befehlssuche führen sie weiterhin aus.",
   "workspace.ribbonGroupShown": "Diese Gruppe zeigen",
   "workspace.ribbonGroupCount": "{shown} von {total} sichtbar",
   "workspace.ribbonGroupHidden": "Ausgeblendet",

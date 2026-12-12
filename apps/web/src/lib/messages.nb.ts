@@ -6309,6 +6309,8 @@ export const MESSAGES_NB: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Ta ut gruppene og knappene du ikke bruker, og flytt grupper og knapper med pilene: den første i en liste står først i verktøybåndet. Det som tas ut, blir værende i kommandosøket (Ctrl+K) og på tastene sine.",
   "workspace.ribbonButtonsInDesign": "Hvilke knapper verktøybåndet viser og favorittene dine stiller du inn i et design: åpne et og deretter dette området.",
   "workspace.ribbonShowAll": "Vis alle",
+  "workspace.viewBarButtons": "Knapper i visningslinjen",
+  "workspace.viewBarButtonsHint": "Ta ut knappene du aldri bruker. Tastene og kommandosøket kjører dem fortsatt.",
   "workspace.ribbonGroupShown": "Vis denne gruppen",
   "workspace.ribbonGroupCount": "{shown} av {total} vist",
   "workspace.ribbonGroupHidden": "Skjult",

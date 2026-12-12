@@ -26,5 +26,19 @@
       "en": "Mounting holes on a round face, such as the lid of a round box, now show the diameter of the bolt circle their middles lie on, so you can set it as you would on a drawing. The box under the distance then reads \"Measured to the hole's middle (bolt circle)\".",
       "de": "Montagelöcher auf einer runden Fläche, etwa dem Deckel einer runden Dose, zeigen jetzt den Durchmesser des Lochkreises, auf dem ihre Mitten liegen. So stellst du ihn ein wie auf einer Zeichnung. Das Kästchen unter dem Abstand heißt dann „Bis zur Lochmitte gemessen (Lochkreis)“."
     }
+  },
+  {
+    "topic": {
+      "en": "View bar",
+      "de": "Ansichtsleiste"
+    },
+    "title": {
+      "en": "Take buttons out of the view bar",
+      "de": "Knöpfe aus der Ansichtsleiste nehmen"
+    },
+    "body": {
+      "en": "Like the ribbon, the view bar can now be thinned out: under Settings > Ribbon, \"Buttons in the view bar\" lists every button with a tick. Take out what you never use; a group with no button left disappears, and Show all brings everything back. The keys and the command search still run what you took out.\n\nThe short messages after a step also stay at the top left of the view, wherever you put the view cube; the settings and the guide now say so.",
+      "de": "Wie das Menüband lässt sich jetzt auch die Ansichtsleiste ausdünnen: In den Einstellungen unter Menüband listet \"Knöpfe in der Ansichtsleiste\" jeden Knopf mit einem Haken. Nimm heraus, was du nie brauchst; eine Gruppe ohne Knopf verschwindet, und Alle zeigen holt alles zurück. Die Tasten und die Befehlssuche führen weiter aus, was du herausgenommen hast.\n\nDie kurzen Meldungen nach einem Schritt bleiben außerdem oben links in der Ansicht, wo auch immer der Ansichtswürfel liegt; Einstellungen und Anleitung sagen das jetzt."
+    }
   }
 ]

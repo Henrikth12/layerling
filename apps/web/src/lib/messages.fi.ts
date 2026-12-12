@@ -6309,6 +6309,8 @@ export const MESSAGES_FI: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Poista ryhmät ja painikkeet, joita et käytä, ja siirrä niitä nuolilla: listan ensimmäinen tulee valintanauhassa ensimmäiseksi. Poistetut jäävät yhä komentohakuun (Ctrl+K) ja pikanäppäimiinsä.",
   "workspace.ribbonButtonsInDesign": "Valintanauhan painikkeet ja suosikit asetetaan suunnitelmassa: avaa jokin ja sitten tämä osio.",
   "workspace.ribbonShowAll": "Näytä kaikki",
+  "workspace.viewBarButtons": "Näkymäpalkin painikkeet",
+  "workspace.viewBarButtonsHint": "Poista painikkeet, joita et koskaan käytä. Pikanäppäimet ja komentohaku suorittavat ne silti.",
   "workspace.ribbonGroupShown": "Näytä tämä ryhmä",
   "workspace.ribbonGroupCount": "Näkyvissä {shown} / {total}",
   "workspace.ribbonGroupHidden": "Piilotettu",

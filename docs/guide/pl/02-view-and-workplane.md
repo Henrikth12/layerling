@@ -85,6 +85,8 @@ Dokładniej:
 
 Mała strzałka na samej górze paska ukrywa go, jeśli przeszkadza. Ten sam przycisk, przeciągnięty, przenosi pasek w dowolne miejsce edytora, także w szkicu, a dwukrotne kliknięcie odkłada go z powrotem. Podgląd 3D obracanego szkicu przesuwa się tak samo za swój tytuł.
 
+{{ui:workspace.viewBarButtons}} w ustawieniach zdejmuje z paska przyciski, których nigdy nie używasz: jedno pole wyboru przy każdym przycisku, a {{ui:workspace.ribbonShowAll}} przywraca wszystkie. Klawisze i wyszukiwanie poleceń nadal uruchamiają to, co zostało zdjęte.
+
 Gdy widok nie jest dość wysoki na pasek w jednej kolumnie, pasek ustawia się w dwóch, żeby żaden przycisk nie zniknął pod dolną krawędzią. Większe elementy sterujące ({{ui:workspace.toolbarSize}}) potrzebują więcej wysokości; z włączonym {{ui:workspace.measureBar}} pasek jest krótszy o trzy przyciski i zostaje w jednej kolumnie także w niższym widoku.
 
 Projekt otwiera się tak, jak go zostawiłeś: kąt, przybliżenie i położenie widoku zapamiętuje ta przeglądarka, więc kontynuujesz tam, gdzie skończyłeś, także po powrocie do strony startowej albo zamknięciu strony. Zapisany plik (.lyl) zabiera widok ze sobą, więc także gdzie indziej otworzy się w tym widoku. Widok nie należy do historii cofania.

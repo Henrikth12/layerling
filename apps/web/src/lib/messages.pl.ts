@@ -6344,6 +6344,8 @@ export const MESSAGES_PL: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Usuń grupy i przyciski, których nie używasz, i przesuwaj grupy oraz przyciski ich strzałkami: pierwszy na liście stoi we wstążce na początku. To, co usuniesz, zostaje w wyszukiwaniu poleceń (Ctrl+K) i na swoich klawiszach.",
   "workspace.ribbonButtonsInDesign": "Przyciski na wstążce i ulubione ustawiasz w projekcie: otwórz jakiś, a potem ten dział.",
   "workspace.ribbonShowAll": "Pokaż wszystko",
+  "workspace.viewBarButtons": "Przyciski na pasku widoku",
+  "workspace.viewBarButtonsHint": "Usuń przyciski, których nigdy nie używasz. Klawisze i wyszukiwanie poleceń nadal je uruchamiają.",
   "workspace.ribbonGroupShown": "Pokaż tę grupę",
   "workspace.ribbonGroupCount": "Widoczne: {shown} z {total}",
   "workspace.ribbonGroupHidden": "Ukryta",

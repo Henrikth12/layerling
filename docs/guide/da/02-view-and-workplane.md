@@ -86,6 +86,8 @@ Mere udførligt:
 
 Den lille pil helt øverst på bjælken skjuler den hvis den er i vejen. Den samme knap kan trækkes, så bjælken flyttes rundt i editoren, også i en skitse; et dobbeltklik sætter den tilbage. 3D-forhåndsvisningen af en revolvering flyttes på samme måde med sin titel.
 
+{{ui:workspace.viewBarButtons}} i indstillingerne tager knapper, du aldrig bruger, ud af bjælken: en markering for hver knap, og {{ui:workspace.ribbonShowAll}} henter dem alle tilbage. Tasterne og kommandosøgningen kører stadig det, du har taget ud.
+
 Når visningen ikke er høj nok til bjælken i én kolonne, stiller bjælken sig i to, så ingen knap havner under den nederste kant. Større betjeningselementer ({{ui:workspace.toolbarSize}}) kræver mere højde; med {{ui:workspace.measureBar}} slået til er bjælken tre knapper kortere og bliver i én kolonne på en lavere visning.
 
 Et design åbner som du forlod det: visningens vinkel, zoom og position gemmes med det i denne browser, så du fortsætter hvor du stoppede, også efter at have trykket Hjem eller lukket siden. En gemt fil (.lyl) tager visningen med sig, så den åbner i den andre steder også. Visningen er ikke del af fortryd-historikken.

@@ -84,6 +84,8 @@ Con más detalle:
 
 La flechita de arriba del todo de la barra la oculta si te estorba. Si arrastras ese mismo botón, mueves la barra a cualquier punto del editor, también en un boceto; un doble clic la devuelve a su sitio. La vista previa 3D de un boceto de revolución se mueve del mismo modo, arrastrándola por su título.
 
+{{ui:workspace.viewBarButtons}} en los ajustes quita de la barra los botones que nunca usas: una marca por cada botón, y {{ui:workspace.ribbonShowAll}} los devuelve todos. Las teclas y la búsqueda de comandos siguen ejecutando lo que quitaste.
+
 Cuando la vista no es lo bastante alta para la barra en una columna, la barra se pone en dos, para que ningún botón quede bajo el borde inferior. Los controles más grandes ({{ui:workspace.toolbarSize}}) necesitan más altura; con {{ui:workspace.measureBar}} activado, la barra tiene tres botones menos y queda en una columna en una vista más baja.
 
 Un diseño se abre tal como lo dejaste: el ángulo, el zoom y la posición de la vista se guardan con él en este navegador, así que retomas el trabajo donde te quedaste, también después de volver a Inicio o de cerrar la página. Un archivo guardado (.lyl) lleva la vista consigo, así que en otro sitio también se abre con ella. La vista no forma parte del historial de deshacer.

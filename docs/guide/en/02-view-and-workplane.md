@@ -84,6 +84,8 @@ In more detail:
 
 The small arrow at the very top of the bar hides it if it gets in the way. That same button, dragged, moves the bar anywhere in the editor, in a sketch too; a double click puts it back. The 3D preview of a revolved sketch moves by its title in the same way.
 
+{{ui:workspace.viewBarButtons}} in the settings takes the buttons you never use out of the bar: a tick for each button, and {{ui:workspace.ribbonShowAll}} brings them all back. The keys and the command search still run what you took out.
+
 When the view is not tall enough for the bar in one column, the bar stands in two, so no button ends up under the bottom edge. Larger controls ({{ui:workspace.toolbarSize}}) need more height; with {{ui:workspace.measureBar}} on, the bar is three buttons shorter and stays in one column on a lower view.
 
 A design opens the way you left it: the angle, zoom and position of the view are kept with it in this browser, so you continue where you stopped, also after going Home or closing the page. A saved file (.lyl) carries the view along, so it opens in it elsewhere too. The view is not part of the undo history.

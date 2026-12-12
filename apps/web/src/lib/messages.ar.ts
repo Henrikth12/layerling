@@ -6425,6 +6425,8 @@ export const MESSAGES_AR: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "أزل المجموعات والأزرار التي لا تستخدمها، وحرّك المجموعات والأزرار بأسهمها: أول عنصر في القائمة يظهر أولًا في الشريط. ما تُزيله يبقى في بحث الأوامر (Ctrl+K) وعلى مفاتيحه.",
   "workspace.ribbonButtonsInDesign": "تختار أزرار الشريط ومفضلاتك داخل تصميم: افتح تصميمًا ثم هذا القسم.",
   "workspace.ribbonShowAll": "إظهار الكل",
+  "workspace.viewBarButtons": "الأزرار في شريط العرض",
+  "workspace.viewBarButtonsHint": "أزل الأزرار التي لا تستخدمها أبدًا. تبقى المفاتيح وبحث الأوامر قادرين على تشغيلها.",
   "workspace.ribbonGroupShown": "إظهار هذه المجموعة",
   "workspace.ribbonGroupCount": "{shown} من {total} ظاهرة",
   "workspace.ribbonGroupHidden": "مخفية",

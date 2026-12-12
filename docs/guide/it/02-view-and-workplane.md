@@ -83,6 +83,8 @@ Più nel dettaglio:
 
 La piccola freccia in cima alla barra la nasconde se è d’ingombro.
 
+{{ui:workspace.viewBarButtons}} nelle impostazioni toglie dalla barra i pulsanti che non usi mai: una spunta per ogni pulsante, e {{ui:workspace.ribbonShowAll}} li riporta tutti. I tasti e la ricerca comandi eseguono comunque ciò che hai tolto.
+
 Quando la vista non è abbastanza alta per la barra su una colonna, la barra si dispone su due, così nessun pulsante finisce sotto il bordo inferiore. Controlli più grandi ({{ui:workspace.toolbarSize}}) richiedono più altezza; con {{ui:workspace.measureBar}} attivo, la barra ha tre pulsanti in meno e resta su una colonna anche in una vista più bassa.
 
 Quando riapri un progetto, la vista è come l’avevi lasciata: in questo browser vengono conservati angolazione, zoom e posizione, così puoi riprendere da dove ti eri fermato anche dopo aver premuto Home o chiuso la pagina. Anche il file salvato (.lyl) memorizza la vista, che ritroverai aprendolo altrove. La vista non fa parte della cronologia delle operazioni annullabili.

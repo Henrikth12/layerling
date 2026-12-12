@@ -1,4 +1,5 @@
 "use client";
+import { useViewBarHidden } from "@/lib/viewBarHidden";
 import { pressedKey } from "@/lib/keyPressed";
 import { polygonCornerDragPatch } from "@/lib/roundedPolygonGeometry";
 import { holdsShapeLock } from "@/lib/shapeLock";
@@ -2314,6 +2315,9 @@ export function WorkplaneViewport({
   workplaneLayerHiddenRef.current = workplaneLayerHidden;
   // With a workplane on a face showing, the switch puts away only the build plate (Discussion #1714) and says so.
   const faceWorkplaneShown = !placementWorkplaneIsBase(placementWorkplane) && !workplaneHidden;
+  // Buttons of the view bar the person took out in the settings (Discussion #2645).
+  const viewBarHidden = useViewBarHidden();
+  const barShows = (...ids: string[]) => ids.some((id) => !viewBarHidden.has(id));
   const platesSwitchLabel = faceWorkplaneShown
     ? t(workplaneLayerHidden ? "camera.showBuildPlate" : "camera.hideBuildPlate")
     : t(workplaneLayerHidden ? "camera.showWorkplane" : "camera.hideWorkplane");
@@ -11181,11 +11185,11 @@ export function WorkplaneViewport({
         <CameraBarHandle move={cameraBarMove} collapsed={cameraControlsCollapsed || cameraBarPeek.peeking} showName={cameraControlsCollapsed} name={t("camera.controls")} showLabel={t("camera.show")} hideLabel={t("camera.hide")} onToggle={() => cameraBarPeek.toggle(() => (cameraControlsCollapsed ? setCameraControlsCollapsed(false) : collapseCameraControls()))} />
         {cameraControlsCollapsed ? null : (
           <>
-            <div className="camera-group">
-            <button aria-label={t("camera.home")} aria-keyshortcuts="Home" title={t("camera.shortcut", { label: t("camera.home"), keys: comboLabel("Home") })} onClick={resetView}>
+            {barShows("home", "focus") ? <div className="camera-group">
+            {barShows("home") ? <button aria-label={t("camera.home")} aria-keyshortcuts="Home" title={t("camera.shortcut", { label: t("camera.home"), keys: comboLabel("Home") })} onClick={resetView}>
               <Home size={24} strokeWidth={2.25} />
-            </button>
-            <button
+            </button> : null}
+            {barShows("focus") ? <button
               aria-label={t("camera.focusSelection")}
               aria-keyshortcuts="F Shift+F"
               title={t("camera.shortcut", { label: t("camera.focusSelection"), keys: "F" })}
@@ -11195,15 +11199,15 @@ export function WorkplaneViewport({
               }}
             >
               <Crosshair size={24} strokeWidth={2.25} />
-            </button>
-            </div>
-            <div className="camera-group">
-            <button className="camera-zoom-button" aria-label={t("camera.zoomIn")} aria-keyshortcuts="+" title={t("camera.shortcut", { label: t("camera.zoomIn"), keys: "+" })} onClick={() => zoomCamera(ZOOM_STEP_IN)}>
+            </button> : null}
+            </div> : null}
+            {barShows("zoomIn", "zoomOut") || touchDevice ? <div className="camera-group">
+            {barShows("zoomIn") ? <button className="camera-zoom-button" aria-label={t("camera.zoomIn")} aria-keyshortcuts="+" title={t("camera.shortcut", { label: t("camera.zoomIn"), keys: "+" })} onClick={() => zoomCamera(ZOOM_STEP_IN)}>
               <Plus size={28} strokeWidth={2.15} />
-            </button>
-            <button className="camera-zoom-button" aria-label={t("camera.zoomOut")} aria-keyshortcuts="-" title={t("camera.shortcut", { label: t("camera.zoomOut"), keys: "−" })} onClick={() => zoomCamera(ZOOM_STEP_OUT)}>
+            </button> : null}
+            {barShows("zoomOut") ? <button className="camera-zoom-button" aria-label={t("camera.zoomOut")} aria-keyshortcuts="-" title={t("camera.shortcut", { label: t("camera.zoomOut"), keys: "−" })} onClick={() => zoomCamera(ZOOM_STEP_OUT)}>
               <Minus size={28} strokeWidth={2.15} />
-            </button>
+            </button> : null}
             {/* Zwei Finger zoomen und schieben von selbst. Zum Drehen fehlt die
                 Geste, also gibt es sie hier als Umschalter - und er steht nur
                 da, wo mit dem Finger gearbeitet wird. */}
@@ -11239,9 +11243,9 @@ export function WorkplaneViewport({
                   : <Pointer size={24} strokeWidth={2.15} />}
               </button>
             ) : null}
-            </div>
-            <div className="camera-group">
-            <button
+            </div> : null}
+            {barShows("projection", "secondView", "scrollbars") ? <div className="camera-group">
+            {barShows("projection") ? <button
               className={orthographicView ? "active" : ""}
               aria-label={t("camera.orthographic")}
               aria-keyshortcuts="O"
@@ -11253,9 +11257,9 @@ export function WorkplaneViewport({
               onClick={toggleProjection}
             >
               <Cuboid size={24} strokeWidth={2.15} aria-hidden="true" />
-            </button>
+            </button> : null}
             {/* The second view in a window of its own. Not on a phone or a tablet. */}
-            {secondViewSupported ? (
+            {secondViewSupported && barShows("secondView") ? (
               <button
                 className={secondViewWindow ? "active" : ""}
                 aria-label={secondViewWindow ? t("camera.closeSecondView") : t("camera.secondView")}
@@ -11266,7 +11270,7 @@ export function WorkplaneViewport({
                 <PictureInPicture2 size={24} strokeWidth={2.15} aria-hidden="true" />
               </button>
             ) : null}
-            <button
+            {barShows("scrollbars") ? <button
               className={viewScrollbarsOn ? "active" : ""}
               aria-label={viewScrollbarsOn ? t("camera.hideScrollbars") : t("camera.showScrollbars")}
               title={viewScrollbarsOn ? t("camera.hideScrollbars") : t("camera.showScrollbars")}
@@ -11274,10 +11278,10 @@ export function WorkplaneViewport({
               onClick={toggleViewScrollbars}
             >
               <ViewScrollbarsIcon size={24} strokeWidth={2.15} aria-hidden="true" />
-            </button>
-            </div>
-            <div className="camera-group">
-            <div className="workplane-display-control-group">
+            </button> : null}
+            </div> : null}
+            {barShows("plates", "detail", "workplane", "faceSketch", "outlineSketch", "lookOntoWorkplane", "workplaneVisible", "workplaneReset", "section") ? <div className="camera-group">
+            {barShows("plates") ? <div className="workplane-display-control-group">
               <button
                 className={workplaneLayerHidden ? "active" : ""}
                 aria-label={platesSwitchLabel}
@@ -11287,8 +11291,8 @@ export function WorkplaneViewport({
               >
                 <GridEyeIcon size={25} strokeWidth={2.1} crossed={workplaneLayerHidden} aria-hidden="true" />
               </button>
-            </div>
-            <DetailLevelControl
+            </div> : null}
+            {barShows("detail") ? <DetailLevelControl
               view="editor"
               sources={{
                 notes: { on: notesVisible, turnOn: () => onToggleNotes?.() },
@@ -11311,9 +11315,9 @@ export function WorkplaneViewport({
                   changeOriginDimensionsEnabled(true);
                 } },
               }}
-            />
-            <div className="workplane-control-group">
-              <button
+            /> : null}
+            {barShows("workplane", "faceSketch", "outlineSketch", "lookOntoWorkplane", "workplaneVisible", "workplaneReset") ? <div className="workplane-control-group">
+              {barShows("workplane") ? <button
                 className={workplaneMode && !faceSketchPick ? "active" : ""}
                 aria-label={t("camera.placeWorkplane")}
                 title={t("camera.shortcut", { label: t("camera.placeWorkplane"), keys: "W" })}
@@ -11322,8 +11326,8 @@ export function WorkplaneViewport({
                 onClick={togglePlacementWorkplane}
               >
                 <PanelsTopLeft size={25} strokeWidth={2.1} aria-hidden="true" />
-              </button>
-              {onToggleFaceSketchTool ? (
+              </button> : null}
+              {onToggleFaceSketchTool && barShows("faceSketch") ? (
                 <button
                   className={faceSketchPick ? "active" : ""}
                   aria-label={t("camera.sketchFromFace")}
@@ -11335,7 +11339,7 @@ export function WorkplaneViewport({
                   <SquareDashedMousePointer size={24} strokeWidth={2.1} aria-hidden="true" />
                 </button>
               ) : null}
-              {onSketchFromOutline ? (
+              {onSketchFromOutline && barShows("outlineSketch") ? (
                 <button
                   aria-label={t("camera.sketchFromOutline")}
                   title={selectedIds.length > 0 ? t("camera.sketchFromOutlineHint") : t("status.outlineSketchSelect")}
@@ -11345,15 +11349,15 @@ export function WorkplaneViewport({
                   <Scan size={23} strokeWidth={2.1} aria-hidden="true" />
                 </button>
               ) : null}
-              <button
+              {barShows("lookOntoWorkplane") ? <button
                 aria-label={t("camera.lookOntoWorkplane")}
                 aria-keyshortcuts="P"
                 title={t("camera.shortcut", { label: t("camera.lookOntoWorkplane"), keys: "P" })}
                 onClick={lookOntoWorkplane}
               >
                 <ScanEye size={24} strokeWidth={2.1} aria-hidden="true" />
-              </button>
-              {!placementWorkplaneIsBase(placementWorkplane) && onToggleWorkplaneHidden ? (
+              </button> : null}
+              {!placementWorkplaneIsBase(placementWorkplane) && onToggleWorkplaneHidden && barShows("workplaneVisible") ? (
                 <button
                   className={`workplane-visibility-toggle ${workplaneHidden ? "active" : ""}`}
                   aria-label={workplaneHidden ? t("camera.showFaceWorkplane") : t("camera.hideFaceWorkplane")}
@@ -11365,7 +11369,7 @@ export function WorkplaneViewport({
                 </button>
               ) : null}
               {/* Wer die Ebene loswerden will, sucht neben dem Auge - das blendet nur aus (#108). */}
-              {!placementWorkplaneIsBase(placementWorkplane) ? (
+              {!placementWorkplaneIsBase(placementWorkplane) && barShows("workplaneReset") ? (
                 <button
                   className="workplane-reset-button"
                   aria-label={t("camera.resetWorkplane")}
@@ -11376,13 +11380,13 @@ export function WorkplaneViewport({
                   <ArrowDownToLine size={22} strokeWidth={2.1} aria-hidden="true" />
                 </button>
               ) : null}
-            </div>
-            {sectionGroup}
-            </div>
-            {viewBars.measureBar ? null : measureGroup}
-            {onNoteTool && onToggleNotes ? (
+            </div> : null}
+            {barShows("section") ? sectionGroup : null}
+            </div> : null}
+            {viewBars.measureBar || !barShows("tape") ? null : measureGroup}
+            {onNoteTool && onToggleNotes && barShows("note", "noteVisible") ? (
               <div className="camera-group note-control-group" role="group" aria-label={t("visibility.notes")}>
-                <button
+                {barShows("note") ? <button
                   className={noteMode ? "active" : ""}
                   aria-label={t("editor.tool.note")}
                   aria-pressed={noteMode}
@@ -11390,8 +11394,8 @@ export function WorkplaneViewport({
                   onClick={onNoteTool}
                 >
                   <ToolbarNoteIcon />
-                </button>
-                <button
+                </button> : null}
+                {barShows("noteVisible") ? <button
                   className={`note-visibility-button ${notesShown ? "" : "active"}`}
                   aria-label={t("visibility.notes")}
                   aria-pressed={!notesShown}
@@ -11402,7 +11406,7 @@ export function WorkplaneViewport({
                   {notesShown ? <Eye size={22} strokeWidth={2.1} aria-hidden="true" /> : <EyeOff size={22} strokeWidth={2.1} aria-hidden="true" />}
                   {/* Hidden notes still say they are there, so a project's notes are not missed (#2134). */}
                   {!notesShown && noteCount > 0 ? <span className="visibility-hidden-badge note-hidden-badge" aria-hidden="true">{noteCount}</span> : null}
-                </button>
+                </button> : null}
               </div>
             ) : null}
           </>

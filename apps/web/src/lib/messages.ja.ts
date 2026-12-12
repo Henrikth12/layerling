@@ -6317,6 +6317,8 @@ export const MESSAGES_JA: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "使わないグループやボタンは外せます。矢印でグループやボタンを動かせます。リストの最初のものが、リボンでも最初にきます。外したものも、コマンド検索（Ctrl+K）とそのキーで使えます。",
   "workspace.ribbonButtonsInDesign": "リボンに表示するボタンとお気に入りはデザインの中で設定します。デザインを開いてからこの項目を開いてください。",
   "workspace.ribbonShowAll": "すべて表示",
+  "workspace.viewBarButtons": "ビューバーのボタン",
+  "workspace.viewBarButtonsHint": "まったく使わないボタンは外せます。外したボタンも、キーとコマンド検索からは引き続き実行できます。",
   "workspace.ribbonGroupShown": "このグループを表示",
   "workspace.ribbonGroupCount": "{total}個中{shown}個を表示",
   "workspace.ribbonGroupHidden": "非表示",

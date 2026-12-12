@@ -6328,6 +6328,8 @@ export const MESSAGES_ZH_TW: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "移除你不用的群組和按鈕，並用箭頭移動群組和按鈕：清單中的第一項排在功能區最前面。移除的內容仍在命令搜尋（Ctrl+K）中和各自的快速鍵上。",
   "workspace.ribbonButtonsInDesign": "功能區顯示哪些按鈕以及你的最愛要在設計中設定：先開啟一個設計，再開啟此部分。",
   "workspace.ribbonShowAll": "全部顯示",
+  "workspace.viewBarButtons": "檢視列中的按鈕",
+  "workspace.viewBarButtonsHint": "移除你從不使用的按鈕。快速鍵和命令搜尋仍可執行它們。",
   "workspace.ribbonGroupShown": "顯示此群組",
   "workspace.ribbonGroupCount": "顯示 {shown} / {total}",
   "workspace.ribbonGroupHidden": "已隱藏",

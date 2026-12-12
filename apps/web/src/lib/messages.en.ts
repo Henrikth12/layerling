@@ -6339,6 +6339,8 @@ export const MESSAGES_EN = {
   "workspace.ribbonButtonsHint": "Take out the groups and buttons you don't use, and move groups and buttons with their arrows: the first in a list stands first in the ribbon. What is taken out stays in the command search (Ctrl+K) and on its keys.",
   "workspace.ribbonButtonsInDesign": "Which buttons the ribbon shows and your favourites are set in a design: open one, then this area.",
   "workspace.ribbonShowAll": "Show all",
+  "workspace.viewBarButtons": "Buttons in the view bar",
+  "workspace.viewBarButtonsHint": "Take out the buttons you never use. The keys and the command search still run them.",
   "workspace.ribbonGroupShown": "Show this group",
   "workspace.ribbonGroupCount": "{shown} of {total} shown",
   "workspace.ribbonGroupHidden": "Hidden",

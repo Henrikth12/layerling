@@ -6309,6 +6309,8 @@ export const MESSAGES_RO: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Scoate grupurile și butoanele pe care nu le folosești și mută-le cu săgețile lor: primul dintr-o listă stă primul în panglică. Ce este scos rămâne în căutarea de comenzi (Ctrl+K) și pe tastele sale.",
   "workspace.ribbonButtonsInDesign": "Butoanele din panglică și favoritele tale se aleg într-un design: deschide unul, apoi această secțiune.",
   "workspace.ribbonShowAll": "Arată tot",
+  "workspace.viewBarButtons": "Butoane în bara de vizualizare",
+  "workspace.viewBarButtonsHint": "Scoate butoanele pe care nu le folosești niciodată. Tastele și căutarea de comenzi le execută în continuare.",
   "workspace.ribbonGroupShown": "Arată acest grup",
   "workspace.ribbonGroupCount": "{shown} din {total} afișate",
   "workspace.ribbonGroupHidden": "Ascuns",

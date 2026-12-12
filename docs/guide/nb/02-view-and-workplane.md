@@ -84,6 +84,8 @@ Nærmere forklart:
 
 Den lille pilen helt øverst på linjen skjuler den hvis den er i veien. Den samme knappen kan dras for å flytte linjen hvor som helst i redigeringsvisningen, også i en skisse; et dobbeltklikk setter den tilbake. 3D-forhåndsvisningen av en rotert skisse flyttes etter tittelen på samme måte.
 
+{{ui:workspace.viewBarButtons}} i innstillingene tar knapper du aldri bruker ut av linjen: en hake for hver knapp, og {{ui:workspace.ribbonShowAll}} henter dem alle tilbake. Tastene og kommandosøket kjører fortsatt det du tok ut.
+
 Når visningen ikke er høy nok for linjen i én kolonne, legger linjen seg i to kolonner, slik at ingen knapp havner under bunnkanten. Større kontroller ({{ui:workspace.toolbarSize}}) krever mer høyde; med {{ui:workspace.measureBar}} på er linjen tre knapper kortere og holder seg i én kolonne på en lavere visning.
 
 Et design åpnes slik du forlot det: vinkel, zoom og posisjon for visningen lagres sammen med det i denne nettleseren, slik at du fortsetter der du slapp, også etter å ha gått til startsiden eller lukket siden. En lagret fil (.lyl) tar med seg visningen, slik at den åpnes på samme måte andre steder også. Visningen er ikke en del av angrehistorikken.

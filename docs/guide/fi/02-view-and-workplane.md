@@ -84,6 +84,8 @@ Tarkemmin:
 
 Palkin yläpäässä oleva pieni nuoli piilottaa palkin, jos se on tiellä. Samaa painiketta vetämällä voit siirtää palkin minne tahansa muokkaimessa, myös luonnoksessa; kaksoisnapsautus palauttaa sen paikalleen. Pyöräytetyn luonnoksen 3D-esikatselua voi siirtää samalla tavoin sen otsikosta.
 
+{{ui:workspace.viewBarButtons}} asetuksissa ottaa palkista pois painikkeet, joita et koskaan käytä: rasti jokaiselle painikkeelle, ja {{ui:workspace.ribbonShowAll}} tuo kaikki takaisin. Pikanäppäimet ja komentohaku suorittavat edelleen sen, minkä otit pois.
+
 Jos näkymä ei ole tarpeeksi korkea yksirivistä palkkia varten, palkki asettuu kahteen sarakkeeseen, jottei mikään painike jää alareunan alle. Suuremmat säätimet ({{ui:workspace.toolbarSize}}) vaativat enemmän korkeutta; kun asetus {{ui:workspace.measureBar}} on päällä, palkki on kolme painiketta lyhyempi ja pysyy yhdessä sarakkeessa matalammassakin näkymässä.
 
 Suunnitelma avautuu sellaisena kuin sen jätit: näkymän kulma, zoomaus ja sijainti tallentuvat suunnitelman mukana tähän selaimeen, joten jatkat siitä mihin jäit, myös käytyäsi Aloitussivulla tai suljettuasi sivun. Tallennettu tiedosto (.lyl) kuljettaa näkymän mukanaan, joten se avautuu samassa näkymässä muuallakin. Näkymä ei kuulu Kumoa-historiaan.

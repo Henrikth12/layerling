@@ -82,6 +82,8 @@ Uitgebreider:
 
 Het pijltje helemaal bovenaan de balk verbergt hem als hij in de weg zit.
 
+{{ui:workspace.viewBarButtons}} in de instellingen haalt knoppen die je nooit gebruikt uit de balk: een vinkje voor elke knop, en {{ui:workspace.ribbonShowAll}} haalt ze allemaal terug. De toetsen en het zoeken naar opdrachten voeren nog steeds uit wat je eruit haalde.
+
 Is de weergave niet hoog genoeg voor de balk in één kolom, dan zet de balk zich in twee kolommen, zodat geen knop onder de onderrand verdwijnt. Grotere bedieningselementen ({{ui:workspace.toolbarSize}}) hebben meer hoogte nodig; met {{ui:workspace.measureBar}} aan is de balk drie knoppen korter en blijft hij ook in een lagere weergave in één kolom.
 
 Een ontwerp opent zoals je het hebt achtergelaten: de hoek, de zoom en de positie van de weergave worden er in deze browser bij bewaard, zodat je verdergaat waar je gebleven was, ook nadat je naar de startpagina bent gegaan of de pagina hebt gesloten. Een opgeslagen bestand (.lyl) neemt de weergave mee, zodat het ook elders zo opent. De weergave hoort niet bij de geschiedenis van ongedaan maken.

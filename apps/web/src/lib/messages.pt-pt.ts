@@ -6276,6 +6276,8 @@ export const MESSAGES_PT_PT: Partial<Record<MessageKey, string>> = {
   "workspace.ribbonButtonsHint": "Retira os grupos e botões que não usas. Continuam na pesquisa de comandos (Ctrl+K) e nas suas teclas, e a ordem da faixa de ferramentas mantém-se.",
   "workspace.ribbonButtonsInDesign": "Os botões da faixa de ferramentas e os teus favoritos escolhem-se num design: abre um e depois esta secção.",
   "workspace.ribbonShowAll": "Mostrar tudo",
+  "workspace.viewBarButtons": "Botões da barra de vistas",
+  "workspace.viewBarButtonsHint": "Retira os botões que nunca usas. As teclas e a pesquisa de comandos continuam a executá-los.",
   "workspace.ribbonGroupShown": "Mostrar este grupo",
   "workspace.ribbonGroupCount": "{shown} de {total} visíveis",
   "workspace.ribbonGroupHidden": "Oculto",
