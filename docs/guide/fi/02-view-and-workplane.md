@@ -254,7 +254,7 @@ Sen alla oleva {{ui:workspace.holeOpacity}} määrittää, kuinka peittävinä r
 
 {{ui:workspace.viewBarOpensOnHover}}: piiloon supistettu näkymäpalkki avautuu, kun hiiri on sen nuolen päällä, ja supistuu jälleen pian hiiren lähdettyä, ellei jokin sen työkaluista ole käytössä. Nuolen napsautus palkin ollessa näin auki pitää sen avoinna. Tämä toimii vain hiirellä; kosketusnäytöllä napautus avaa palkin kuten ennenkin.
 
-{{ui:workspace.showStepNotices}}: vaiheen, kuten yhdistämisen, jälkeen näkymäkuution vieressä oleva lyhyt viesti kertoo, mitä tehtiin, ja tarjoaa painikkeen {{ui:shortcuts.undo}}. Pois kytkettynä nämä viestit pysyvät poissa; viestit, jotka vaativat sinulta jotain tai kertovat ongelmasta, näkyvät yhä, ja valintanauhan {{ui:editor.tool.undo}} nimeää edelleen vaiheen, kun osoitat sitä.
+{{ui:workspace.showStepNotices}}: vaiheen, kuten yhdistämisen, jälkeen näkymän vasemmassa yläkulmassa oleva lyhyt viesti kertoo, mitä tehtiin, ja tarjoaa painikkeen {{ui:shortcuts.undo}}. Pois kytkettynä nämä viestit pysyvät poissa; viestit, jotka vaativat sinulta jotain tai kertovat ongelmasta, näkyvät yhä, ja valintanauhan {{ui:editor.tool.undo}} nimeää edelleen vaiheen, kun osoitat sitä.
 
 {{ui:workspace.showHoverHints}}: pienet kyltit, jotka ilmestyvät, kun hiiri pysähtyy painikkeen, kahvan tai nuolen päälle. Pois päältä ne eivät näy missään; kysymysmerkit ja komentohaku ([[Ctrl]]+[[K]]) selittävät työkalut edelleen. Kun ne ovat pois päältä, alla oleva {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} pitää vihjeet valintanauhassa, näkymäpalkissa ja ikkunoissa ja poistaa ne vain 3D-näkymän ja luonnoksen päältä.
 

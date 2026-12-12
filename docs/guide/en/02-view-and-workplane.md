@@ -254,7 +254,7 @@ The sketch view has its own colours: {{ui:workspace.sketchBackground}} for the w
 
 {{ui:workspace.viewBarOpensOnHover}}: a view bar folded away opens while the mouse is over its arrow and folds again shortly after the mouse has left it, unless one of its tools is in use. A click on the arrow while it is open like this keeps it open. It works with the mouse only; on a touch screen a tap opens the bar as before.
 
-{{ui:workspace.showStepNotices}}: after a step such as a union, a short message beside the view cube says what was done and offers {{ui:shortcuts.undo}}. Switched off, these messages stay away; messages that want something from you or report a problem still appear, and {{ui:editor.tool.undo}} in the ribbon still names the step when you point at it.
+{{ui:workspace.showStepNotices}}: after a step such as a union, a short message at the top left of the view says what was done and offers {{ui:shortcuts.undo}}. Switched off, these messages stay away; messages that want something from you or report a problem still appear, and {{ui:editor.tool.undo}} in the ribbon still names the step when you point at it.
 
 {{ui:workspace.showHoverHints}}: the small labels that appear when the mouse rests on a button, a handle or an arrow. Switched off, they stay away everywhere; the question marks and the command search ([[Ctrl]]+[[K]]) still explain the tools. With them off, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} below keeps the labels in the ribbon, the view bar and the windows and takes them away only over the 3D view and the sketch.
 

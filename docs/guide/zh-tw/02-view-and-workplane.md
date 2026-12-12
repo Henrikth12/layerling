@@ -254,7 +254,7 @@ X 與 [[Esc]] 會關閉視窗；若正在量測，[[Esc]] 會先結束量測。�
 
 {{ui:workspace.viewBarOpensOnHover}}：收合的視圖列在滑鼠停在其箭頭上時展開，滑鼠離開後不久再次收合，除非正在使用它的某個工具。以這種方式展開時按一下箭頭，可使其保持展開。僅適用於滑鼠；在觸控螢幕上，仍像以前一樣輕觸即可開啟視圖列。
 
-{{ui:workspace.showStepNotices}}：在合併等步驟之後，視圖方塊旁邊會出現一則簡短提示，說明剛才做了什麼，並提供{{ui:shortcuts.undo}}。關閉後不再顯示這些提示；需要你操作或回報問題的提示仍會出現，指向功能區中的{{ui:editor.tool.undo}}時仍會顯示該步驟。
+{{ui:workspace.showStepNotices}}：在合併等步驟之後，視圖左上角會出現一則簡短提示，說明剛才做了什麼，並提供{{ui:shortcuts.undo}}。關閉後不再顯示這些提示；需要你操作或回報問題的提示仍會出現，指向功能區中的{{ui:editor.tool.undo}}時仍會顯示該步驟。
 
 {{ui:workspace.showHoverHints}}：滑鼠停在按鈕、控點或箭頭上時出現的小標籤。關閉後它們在任何地方都不再出現；問號和指令搜尋（[[Ctrl]]+[[K]]）仍會說明各個工具。 關閉後，下方的{{ui:workspace.hoverHintsOffOnWorkplaneOnly}}會保留功能區、檢視列和視窗中的提示，只在 3D 檢視和草圖上方去掉它們。
 

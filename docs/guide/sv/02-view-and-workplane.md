@@ -254,7 +254,7 @@ Skissläget har sina egna färger: {{ui:workspace.sketchBackground}} för områd
 
 {{ui:workspace.viewBarOpensOnHover}}: ett ihopfällt vyfält öppnas när musen hålls över pilen och fälls ihop strax efter att musen lämnar den, om inte ett av verktygen är aktivt. Ett klick på pilen medan det är öppet så här låter det stanna öppet. Det gäller bara med mus; på pekskärm öppnar ett tryck fältet som vanligt.
 
-{{ui:workspace.showStepNotices}}: efter ett steg som en förening säger ett kort meddelande bredvid vykuben vad som gjordes och erbjuder {{ui:shortcuts.undo}}. Avstängt visas inte dessa meddelanden; meddelanden som vill något av dig eller rapporterar ett problem visas fortfarande, och {{ui:editor.tool.undo}} i menyfliksområdet nämner fortfarande steget när du pekar på det.
+{{ui:workspace.showStepNotices}}: efter ett steg som en förening säger ett kort meddelande uppe till vänster i vyn vad som gjordes och erbjuder {{ui:shortcuts.undo}}. Avstängt visas inte dessa meddelanden; meddelanden som vill något av dig eller rapporterar ett problem visas fortfarande, och {{ui:editor.tool.undo}} i menyfliksområdet nämner fortfarande steget när du pekar på det.
 
 {{ui:workspace.showHoverHints}}: de små skyltar som visas när musen vilar på en knapp, ett handtag eller en pil. Avstängda uteblir de överallt; frågetecknen och kommandosökningen ([[Ctrl]]+[[K]]) förklarar fortfarande verktygen. När de är avstängda behåller {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} nedanför hjälptexterna i verktygsfältet, vyfältet och fönstren och tar bort dem bara över 3D-vyn och skissen.
 

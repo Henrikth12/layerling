@@ -254,7 +254,7 @@ De schetsweergave heeft eigen kleuren: {{ui:workspace.sketchBackground}} voor he
 
 {{ui:workspace.viewBarOpensOnHover}}: een ingeklapte weergavebalk klapt open zolang de muis boven zijn pijl is en klapt kort nadat de muis hem verlaten heeft weer in, tenzij een van zijn hulpmiddelen in gebruik is. Een klik op de pijl terwijl hij zo open is, houdt hem open. Dit geldt alleen voor de muis; op een aanraakscherm opent een tik de balk zoals voorheen.
 
-{{ui:workspace.showStepNotices}}: na een stap zoals samenvoegen zegt een korte melding naast de weergavekubus wat er gebeurd is en biedt {{ui:shortcuts.undo}} aan. Uitgeschakeld blijven deze meldingen weg; meldingen die iets van je vragen of een probleem melden verschijnen nog steeds, en {{ui:editor.tool.undo}} in het lint noemt de stap nog als je erop wijst.
+{{ui:workspace.showStepNotices}}: na een stap zoals samenvoegen zegt een korte melding linksboven in de weergave wat er gebeurd is en biedt {{ui:shortcuts.undo}} aan. Uitgeschakeld blijven deze meldingen weg; meldingen die iets van je vragen of een probleem melden verschijnen nog steeds, en {{ui:editor.tool.undo}} in het lint noemt de stap nog als je erop wijst.
 
 {{ui:workspace.showHoverHints}}: de kleine labels die verschijnen als de muis stilstaat op een knop, een greep of een pijl. Uitgezet blijven ze overal weg; de vraagtekens en het zoeken naar commando's ([[Ctrl]]+[[K]]) leggen de gereedschappen nog steeds uit. Staan ze uit, dan houdt {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} eronder de hints in het lint, de weergavebalk en de vensters en haalt ze alleen weg boven de 3D-weergave en de schets.
 

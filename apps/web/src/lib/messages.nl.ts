@@ -6394,7 +6394,7 @@ export const MESSAGES_NL: Record<MessageKey, string> = {
   "workspace.measureBar": "Meetgereedschappen in een eigen balk",
   "workspace.measureBarHint": "Meetlint, winkelhaak en gradenboog staan in een balk die je kunt verplaatsen en inklappen, in plaats van in de weergavebalk.",
   "workspace.showStepNotices": "Na elke stap een melding tonen",
-  "workspace.showStepNoticesHint": "De korte melding naast de weergavekubus na een stap zoals samenvoegen, met de knop Ongedaan maken. Zet uit als hij in de weg zit; meldingen die iets van je vragen of een probleem melden verschijnen nog steeds, en Ongedaan maken in het lint noemt de stap nog als je erop wijst.",
+  "workspace.showStepNoticesHint": "De korte melding linksboven in de weergave na een stap zoals samenvoegen, met de knop Ongedaan maken. Zet uit als hij in de weg zit; meldingen die iets van je vragen of een probleem melden verschijnen nog steeds, en Ongedaan maken in het lint noemt de stap nog als je erop wijst.",
   "workspace.viewCubeKeepsTurn": "Boven en Onder houden de draaiing van de weergave",
   "workspace.viewCubeKeepsTurnHint": "Een klik op Boven of Onder van de weergavekubus, of de toetsen 5 en 6, kijkt recht omlaag of omhoog maar laat de weergave gedraaid zoals ze staat, afgerond op de dichtstbijzijnde kwartslag. Uit ligt de voorkant altijd onderaan.",
   "workspace.startView": "Startweergave",

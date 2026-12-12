@@ -6364,7 +6364,7 @@ export const MESSAGES_KO: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "측정 도구를 별도 막대에 표시",
   "workspace.measureBarHint": "줄자, 직각자, 각도기를 보기 막대가 아닌 이동 및 접기가 가능한 별도의 막대에 배치합니다.",
   "workspace.showStepNotices": "각 단계 후 알림 메시지 표시",
-  "workspace.showStepNoticesHint": "결합 등의 작업 후 뷰 큐브 옆에 실행 취소 버튼과 함께 표시되는 짧은 메시지입니다. 방해가 되면 끌 수 있습니다. 사용자 입력이 필요하거나 문제를 알리는 메시지는 계속 표시되며, 리본 메뉴의 실행 취소 버튼에 마우스를 올리면 작업 이름을 확인할 수 있습니다.",
+  "workspace.showStepNoticesHint": "결합 등의 작업 후 뷰 왼쪽 위에 실행 취소 버튼과 함께 표시되는 짧은 메시지입니다. 방해가 되면 끌 수 있습니다. 사용자 입력이 필요하거나 문제를 알리는 메시지는 계속 표시되며, 리본 메뉴의 실행 취소 버튼에 마우스를 올리면 작업 이름을 확인할 수 있습니다.",
   "workspace.viewCubeKeepsTurn": "평면도 및 저면도에서 현재 회전 방향 유지",
   "workspace.viewCubeKeepsTurnHint": "뷰 큐브의 위 또는 아래를 클릭하거나 숫자 키 5, 6을 누르면 위나 아래를 똑바로 보되 현재 회전 각도를 가장 가까운 90° 단위로 유지합니다. 끄면 항상 정면이 아래쪽에 옵니다.",
   "workspace.startView": "시작 시점",

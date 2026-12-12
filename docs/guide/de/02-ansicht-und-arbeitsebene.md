@@ -254,7 +254,7 @@ Die Skizzenansicht hat eigene Farben: {{ui:workspace.sketchBackground}} für das
 
 {{ui:workspace.viewBarOpensOnHover}}: Eine eingeklappte Ansichtsleiste klappt auf, solange die Maus über ihrem Pfeil ist, und kurz nachdem die Maus sie verlassen hat wieder zu, außer eines ihrer Werkzeuge ist in Gebrauch. Ein Klick auf den Pfeil, während sie so offen ist, lässt sie offen. Das gilt nur für die Maus; auf einem Touchscreen öffnet ein Tippen die Leiste wie bisher.
 
-{{ui:workspace.showStepNotices}}: Nach einem Schritt wie Vereinen sagt eine kurze Meldung neben dem Ansichtswürfel, was geschehen ist, und bietet {{ui:shortcuts.undo}} an. Ausgeschaltet bleiben diese Meldungen weg; Meldungen, die etwas von dir wollen oder ein Problem melden, erscheinen weiter, und {{ui:editor.tool.undo}} im Menüband nennt den Schritt weiterhin, wenn du darauf zeigst.
+{{ui:workspace.showStepNotices}}: Nach einem Schritt wie Vereinen sagt eine kurze Meldung oben links in der Ansicht, was geschehen ist, und bietet {{ui:shortcuts.undo}} an. Ausgeschaltet bleiben diese Meldungen weg; Meldungen, die etwas von dir wollen oder ein Problem melden, erscheinen weiter, und {{ui:editor.tool.undo}} im Menüband nennt den Schritt weiterhin, wenn du darauf zeigst.
 
 {{ui:workspace.showHoverHints}}: die kleinen Schilder, die erscheinen, wenn die Maus auf einem Knopf, einem Griff oder einem Pfeil ruht. Ausgeschaltet bleiben sie überall weg; die Fragezeichen und die Befehlssuche ([[Strg]]+[[K]]) erklären die Werkzeuge weiterhin. Sind sie aus, behält {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} darunter die Schilder im Menüband, in der Ansichtsleiste und in den Fenstern und nimmt sie nur über der 3D-Ansicht und der Skizze weg.
 

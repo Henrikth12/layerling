@@ -6393,7 +6393,7 @@ export const MESSAGES_DE: Record<MessageKey, string> = {
   "workspace.measureBar": "Messwerkzeuge in eigener Leiste",
   "workspace.measureBarHint": "Maßband, Winkellineal und Winkelmesser stehen in einer Leiste, die sich verschieben und einklappen lässt, statt in der Ansichtsleiste.",
   "workspace.showStepNotices": "Nach jedem Schritt eine Meldung zeigen",
-  "workspace.showStepNoticesHint": "Die kurze Meldung neben dem Ansichtswürfel nach einem Schritt wie Vereinen, mit ihrem Knopf Rückgängig. Ausschalten, wenn sie stört; Meldungen, die etwas von dir wollen oder ein Problem melden, erscheinen weiter, und Rückgängig in der Werkzeugleiste nennt den Schritt weiterhin, wenn du darauf zeigst.",
+  "workspace.showStepNoticesHint": "Die kurze Meldung oben links in der Ansicht nach einem Schritt wie Vereinen, mit ihrem Knopf Rückgängig. Ausschalten, wenn sie stört; Meldungen, die etwas von dir wollen oder ein Problem melden, erscheinen weiter, und Rückgängig in der Werkzeugleiste nennt den Schritt weiterhin, wenn du darauf zeigst.",
   "workspace.viewCubeKeepsTurn": "Oben und Unten behalten die Drehung der Ansicht",
   "workspace.viewCubeKeepsTurnHint": "Ein Klick auf Oben oder Unten im Ansichtswürfel, oder die Tasten 5 und 6, schaut gerade hinunter oder hinauf, lässt die Ansicht aber so gedreht, wie sie steht, auf die nächste Vierteldrehung gerundet. Aus liegt die Vorderseite immer unten.",
   "workspace.startView": "Startansicht",

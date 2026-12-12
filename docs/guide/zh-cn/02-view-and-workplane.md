@@ -254,7 +254,7 @@ X 和 [[Esc]] 会关闭窗口；如果正在测量，[[Esc]] 会先结束测量�
 
 {{ui:workspace.viewBarOpensOnHover}}：折叠的视图栏在鼠标停在其箭头上时展开，鼠标离开后不久再次折叠，除非正在使用它的某个工具。以这种方式展开时点击箭头，可使其保持展开。仅适用于鼠标；在触摸屏上，仍像以前一样轻点即可打开视图栏。
 
-{{ui:workspace.showStepNotices}}：在合并等步骤之后，视图立方体旁边会出现一条简短提示，说明刚才做了什么，并提供{{ui:shortcuts.undo}}。关闭后不再显示这些提示；需要你操作或报告问题的提示仍会出现，指向功能区中的{{ui:editor.tool.undo}}时仍会显示该步骤。
+{{ui:workspace.showStepNotices}}：在合并等步骤之后，视图左上角会出现一条简短提示，说明刚才做了什么，并提供{{ui:shortcuts.undo}}。关闭后不再显示这些提示；需要你操作或报告问题的提示仍会出现，指向功能区中的{{ui:editor.tool.undo}}时仍会显示该步骤。
 
 {{ui:workspace.showHoverHints}}：鼠标停在按钮、手柄或箭头上时出现的小标签。关闭后它们在任何地方都不再出现；问号和命令搜索（[[Ctrl]]+[[K]]）仍会说明各个工具。 关闭后，下方的{{ui:workspace.hoverHintsOffOnWorkplaneOnly}}会保留功能区、视图栏和窗口中的提示，只在 3D 视图和草图上方去掉它们。
 

@@ -6456,7 +6456,7 @@ export const MESSAGES_IT: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Strumenti di misura in una barra propria",
   "workspace.measureBarHint": "Metro a nastro, squadra e goniometro stanno in una barra che si può spostare e chiudere, invece che nella barra della vista.",
   "workspace.showStepNotices": "Mostra un messaggio dopo ogni passo",
-  "workspace.showStepNoticesHint": "Il breve messaggio accanto al cubo di vista dopo un passo come un'unione, con il suo pulsante Annulla. Disattivalo se dà fastidio; i messaggi che ti chiedono qualcosa o segnalano un problema compaiono comunque, e Annulla nella barra multifunzione indica ancora il passo quando ci passi sopra.",
+  "workspace.showStepNoticesHint": "Il breve messaggio in alto a sinistra nella vista dopo un passo come un'unione, con il suo pulsante Annulla. Disattivalo se dà fastidio; i messaggi che ti chiedono qualcosa o segnalano un problema compaiono comunque, e Annulla nella barra multifunzione indica ancora il passo quando ci passi sopra.",
   "workspace.viewCubeKeepsTurn": "Alto e Basso mantengono la rotazione della vista",
   "workspace.viewCubeKeepsTurnHint": "Un clic su Alto o Basso del cubo di vista, o i tasti 5 e 6, guarda dritto in basso o in alto ma lascia la vista ruotata com'è, arrotondata al quarto di giro più vicino. Disattivato, il fronte è sempre in basso.",
   "workspace.startView": "Vista di avvio",

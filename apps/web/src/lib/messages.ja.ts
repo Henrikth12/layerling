@@ -6372,7 +6372,7 @@ export const MESSAGES_JA: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "計測ツールを専用のバーに",
   "workspace.measureBarHint": "メジャー、直角定規、分度器を、ビューバーではなく、移動や折りたたみのできる専用のバーに置きます。",
   "workspace.showStepNotices": "ステップごとにメッセージを表示",
-  "workspace.showStepNoticesHint": "結合などの操作のあとにビューキューブの横に出る短いメッセージと「元に戻す」ボタンです。じゃまなときはオフにしてください。操作を求めるメッセージやエラーはそのまま表示され、リボンの「元に戻す」にポインターを合わせるとステップ名も出ます。",
+  "workspace.showStepNoticesHint": "結合などの操作のあとにビューの左上に出る短いメッセージと「元に戻す」ボタンです。じゃまなときはオフにしてください。操作を求めるメッセージやエラーはそのまま表示され、リボンの「元に戻す」にポインターを合わせるとステップ名も出ます。",
   "workspace.viewCubeKeepsTurn": "上・下のビューでも向きを保つ",
   "workspace.viewCubeKeepsTurnHint": "ビューキューブの「上」や「下」をクリックするか 5・6 キーを押したとき、真上・真下から見つつ、いまの向きに近い90度ごとの回転を保ちます。オフにすると、いつでも前が下になります。",
   "workspace.startView": "開始ビュー",

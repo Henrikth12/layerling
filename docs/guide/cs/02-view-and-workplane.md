@@ -254,7 +254,7 @@ Pohled náčrtu má vlastní barvy: {{ui:workspace.sketchBackground}} pro okno k
 
 {{ui:workspace.viewBarOpensOnHover}}: sbalená lišta pohledu se otevře, když je myš nad její šipkou, a krátce poté, co ji myš opustí, se znovu sbalí, pokud se nepoužívá některý z jejích nástrojů. Klik na šipku, dokud je takto otevřená, ji nechá otevřenou. Platí jen pro myš; na dotykové obrazovce lištu otevře klepnutí jako dosud.
 
-{{ui:workspace.showStepNotices}}: po kroku, jako je sjednocení, krátká zpráva vedle krychle pohledu řekne, co se stalo, a nabídne {{ui:shortcuts.undo}}. Po vypnutí se tyto zprávy nezobrazují; zprávy, které od vás něco chtějí nebo hlásí problém, se zobrazují dál a {{ui:editor.tool.undo}} na pásu karet po najetí myší stále uvádí krok.
+{{ui:workspace.showStepNotices}}: po kroku, jako je sjednocení, krátká zpráva vlevo nahoře v pohledu řekne, co se stalo, a nabídne {{ui:shortcuts.undo}}. Po vypnutí se tyto zprávy nezobrazují; zprávy, které od vás něco chtějí nebo hlásí problém, se zobrazují dál a {{ui:editor.tool.undo}} na pásu karet po najetí myší stále uvádí krok.
 
 {{ui:workspace.showHoverHints}}: malé štítky, které se objeví, když myš spočine na tlačítku, úchytu nebo šipce. Po vypnutí se nezobrazují nikde; nástroje dál vysvětlují otazníky a vyhledávání příkazů ([[Ctrl]]+[[K]]). Když jsou vypnuté, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} pod nimi ponechá nápovědy v pásu nástrojů, v liště pohledu a v oknech a odebere je jen nad 3D pohledem a náčrtem.
 

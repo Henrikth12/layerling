@@ -6465,7 +6465,7 @@ export const MESSAGES_SV: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Mätverktyg i ett eget fält",
   "workspace.measureBarHint": "Måttband, vinkelhake och gradskiva står i ett fält som kan flyttas och fällas ihop, i stället för i vyfältet.",
   "workspace.showStepNotices": "Visa ett meddelande efter varje steg",
-  "workspace.showStepNoticesHint": "Det korta meddelandet bredvid vykuben efter ett steg som en förening, med sin Ångra-knapp. Stäng av om det är i vägen; meddelanden som vill något av dig eller rapporterar ett problem visas fortfarande, och Ångra i menyfliksområdet nämner fortfarande steget när du pekar på det.",
+  "workspace.showStepNoticesHint": "Det korta meddelandet uppe till vänster i vyn efter ett steg som en förening, med sin Ångra-knapp. Stäng av om det är i vägen; meddelanden som vill något av dig eller rapporterar ett problem visas fortfarande, och Ångra i menyfliksområdet nämner fortfarande steget när du pekar på det.",
   "workspace.viewCubeKeepsTurn": "Ovan och Under behåller vyns vridning",
   "workspace.viewCubeKeepsTurnHint": "Ett klick på Ovan eller Under på vykuben, eller tangenterna 5 och 6, tittar rakt ned eller upp men låter vyn vara vriden som den står, avrundad till närmaste kvarts varv. Avstängt ligger framsidan alltid nederst.",
   "workspace.startView": "Startvy",

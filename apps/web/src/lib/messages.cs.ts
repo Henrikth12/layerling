@@ -6379,7 +6379,7 @@ export const MESSAGES_CS: Record<MessageKey, string> = {
   "workspace.measureBar": "Měřicí nástroje ve vlastní liště",
   "workspace.measureBarHint": "Měření vzdáleností, úhelník a úhloměr jsou v liště, kterou lze posouvat a sbalit, místo v liště pohledu.",
   "workspace.showStepNotices": "Po každém kroku zobrazit zprávu",
-  "workspace.showStepNoticesHint": "Krátká zpráva vedle krychle pohledu po kroku, jako je sjednocení, s tlačítkem Zpět. Vypněte, pokud překáží; zprávy, které od vás něco chtějí nebo hlásí problém, se zobrazují dál a Zpět na pásu karet po najetí myší stále uvádí krok.",
+  "workspace.showStepNoticesHint": "Krátká zpráva vlevo nahoře v pohledu po kroku, jako je sjednocení, s tlačítkem Zpět. Vypněte, pokud překáží; zprávy, které od vás něco chtějí nebo hlásí problém, se zobrazují dál a Zpět na pásu karet po najetí myší stále uvádí krok.",
   "workspace.viewCubeKeepsTurn": "Shora a Zdola zachovají natočení pohledu",
   "workspace.viewCubeKeepsTurnHint": "Klik na Shora nebo Zdola na kostce pohledu, nebo klávesy 5 a 6, se podívá přímo dolů nebo nahoru, ale ponechá pohled natočený tak, jak stojí, zaokrouhleně na nejbližší čtvrtotáčku. Vypnuto je přední strana vždy dole.",
   "workspace.startView": "Úvodní pohled",

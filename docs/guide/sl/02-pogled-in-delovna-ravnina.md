@@ -254,7 +254,7 @@ Skicirni pogled ima lastne barve: {{ui:workspace.sketchBackground}} za okno okol
 
 {{ui:workspace.viewBarOpensOnHover}}: zložena vrstica pogleda se odpre, ko je miška nad njeno puščico, in se kmalu potem, ko jo miška zapusti, spet zloži, razen če je v uporabi eno od njenih orodij. Klik na puščico, ko je tako odprta, jo pusti odprto. Velja samo za miško; na zaslonu na dotik vrstico kot doslej odpre dotik.
 
-{{ui:workspace.showStepNotices}}: po koraku, kot je združitev, kratko sporočilo ob kocki pogleda pove, kaj se je zgodilo, in ponudi {{ui:shortcuts.undo}}. Izklopljeno teh sporočil ni; sporočila, ki od vas nekaj želijo ali sporočajo težavo, se še vedno prikažejo, {{ui:editor.tool.undo}} na traku pa ob premiku miške še vedno navede korak.
+{{ui:workspace.showStepNotices}}: po koraku, kot je združitev, kratko sporočilo zgoraj levo v pogledu pove, kaj se je zgodilo, in ponudi {{ui:shortcuts.undo}}. Izklopljeno teh sporočil ni; sporočila, ki od vas nekaj želijo ali sporočajo težavo, se še vedno prikažejo, {{ui:editor.tool.undo}} na traku pa ob premiku miške še vedno navede korak.
 
 {{ui:workspace.showHoverHints}}: majhne oznake, ki se pojavijo, ko miška obstane na gumbu, ročaju ali puščici. Ko so izklopljene, jih ni nikjer; orodja še naprej razložijo vprašaji in iskanje ukazov ([[Ctrl]]+[[K]]). Ko so izklopljeni, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} pod njimi ohrani namige v orodni vrstici, vrstici pogleda in oknih ter jih odstrani samo nad 3D-pogledom in skico.
 

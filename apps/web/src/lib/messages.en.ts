@@ -6394,7 +6394,7 @@ export const MESSAGES_EN = {
   "workspace.measureBar": "Measuring tools in a bar of their own",
   "workspace.measureBarHint": "Tape measure, framing square and protractor stand in a bar you can move and fold, instead of in the view bar.",
   "workspace.showStepNotices": "Show a message after each step",
-  "workspace.showStepNoticesHint": "The short message beside the view cube after a step such as a union, with its Undo button. Switch off if it gets in the way; messages that want something from you or report a problem still appear, and Undo in the ribbon still names the step when you point at it.",
+  "workspace.showStepNoticesHint": "The short message at the top left of the view after a step such as a union, with its Undo button. Switch off if it gets in the way; messages that want something from you or report a problem still appear, and Undo in the ribbon still names the step when you point at it.",
   "workspace.viewCubeKeepsTurn": "Top and Bottom keep the view's turn",
   "workspace.viewCubeKeepsTurnHint": "A click on Top or Bottom of the view cube, or the keys 5 and 6, looks straight down or up but keeps the view turned as it stands, rounded to the nearest quarter turn. Off, the front is always at the bottom.",
   "workspace.startView": "Start view",

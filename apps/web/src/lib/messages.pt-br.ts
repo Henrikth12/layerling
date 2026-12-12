@@ -6370,7 +6370,7 @@ export const MESSAGES_PT_BR: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Ferramentas de medição em uma barra própria",
   "workspace.measureBarHint": "Trena, esquadro e transferidor ficam em uma barra que pode ser movida e recolhida, em vez da barra de visualização.",
   "workspace.showStepNotices": "Mostrar uma mensagem após cada passo",
-  "workspace.showStepNoticesHint": "A mensagem curta ao lado do cubo de visualização após um passo como uma união, com seu botão Desfazer. Desative se atrapalhar; mensagens que pedem algo de você ou relatam um problema continuam aparecendo, e Desfazer na faixa de opções ainda nomeia o passo quando você aponta para ele.",
+  "workspace.showStepNoticesHint": "A mensagem curta no canto superior esquerdo da visualização após um passo como uma união, com seu botão Desfazer. Desative se atrapalhar; mensagens que pedem algo de você ou relatam um problema continuam aparecendo, e Desfazer na faixa de opções ainda nomeia o passo quando você aponta para ele.",
   "workspace.viewCubeKeepsTurn": "Superior e Inferior mantêm o giro da vista",
   "workspace.viewCubeKeepsTurnHint": "Um clique em Superior ou Inferior do cubo de vista, ou as teclas 5 e 6, olha direto para baixo ou para cima, mas mantém a vista girada como está, arredondada ao quarto de volta mais próximo. Desligado, a frente fica sempre embaixo.",
   "workspace.startView": "Vista inicial",

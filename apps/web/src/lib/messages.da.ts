@@ -6144,7 +6144,7 @@ export const MESSAGES_DA: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Måleværktøjer i deres egen bjælke",
   "workspace.measureBarHint": "Målebånd, vinkellineal og vinkelmåler står i en bjælke, der kan flyttes og foldes, i stedet for i visningsbjælken.",
   "workspace.showStepNotices": "Vis en besked efter hvert trin",
-  "workspace.showStepNoticesHint": "Den korte besked ved siden af visningsterningen efter et trin som en forening, med dens Fortryd-knap. Slå fra, hvis den er i vejen; beskeder, der vil have noget af dig eller melder et problem, vises stadig, og Fortryd i båndet nævner stadig trinnet, når du peger på det.",
+  "workspace.showStepNoticesHint": "Den korte besked øverst til venstre i visningen efter et trin som en forening, med dens Fortryd-knap. Slå fra, hvis den er i vejen; beskeder, der vil have noget af dig eller melder et problem, vises stadig, og Fortryd i båndet nævner stadig trinnet, når du peger på det.",
   "workspace.viewCubeKeepsTurn": "Top og Bund beholder visningens drejning",
   "workspace.viewCubeKeepsTurnHint": "Et klik på Top eller Bund på visningsterningen, eller tasterne 5 og 6, ser lige ned eller op, men beholder visningen drejet, som den står, rundet til nærmeste kvarte omgang. Slået fra er forsiden altid nederst.",
   "workspace.startView": "Startvisning",

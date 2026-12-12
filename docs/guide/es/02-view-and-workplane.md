@@ -254,7 +254,7 @@ La vista de boceto tiene sus propios colores: {{ui:workspace.sketchBackground}} 
 
 {{ui:workspace.viewBarOpensOnHover}}: una barra de vista plegada se abre mientras el ratón está sobre su flecha y se vuelve a plegar poco después de que el ratón salga de ella, salvo que una de sus herramientas esté en uso. Un clic en la flecha mientras está abierta así la deja abierta. Solo funciona con el ratón; en una pantalla táctil, un toque abre la barra como antes.
 
-{{ui:workspace.showStepNotices}}: tras un paso como una unión, un mensaje breve junto al cubo de vista dice qué se hizo y ofrece {{ui:shortcuts.undo}}. Desactivado, estos mensajes no aparecen; los que te piden algo o informan de un problema siguen apareciendo, y {{ui:editor.tool.undo}} en la cinta sigue nombrando el paso al señalarlo.
+{{ui:workspace.showStepNotices}}: tras un paso como una unión, un mensaje breve en la esquina superior izquierda de la vista dice qué se hizo y ofrece {{ui:shortcuts.undo}}. Desactivado, estos mensajes no aparecen; los que te piden algo o informan de un problema siguen apareciendo, y {{ui:editor.tool.undo}} en la cinta sigue nombrando el paso al señalarlo.
 
 {{ui:workspace.showHoverHints}}: las etiquetas pequeñas que aparecen cuando el ratón se detiene sobre un botón, un tirador o una flecha. Desactivadas, no aparecen en ninguna parte; los signos de interrogación y la búsqueda de comandos ([[Ctrl]]+[[K]]) siguen explicando las herramientas. Si están desactivados, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} debajo mantiene los avisos en la cinta, la barra de vista y las ventanas y los quita solo sobre la vista 3D y el boceto.
 

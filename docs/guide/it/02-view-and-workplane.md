@@ -253,7 +253,7 @@ Con {{ui:workspace.startWithScrollbars}} un progetto si apre con le barre di sco
 
 {{ui:workspace.viewBarOpensOnHover}}: una barra della vista chiusa si apre mentre il mouse è sulla sua freccia e si richiude poco dopo che il mouse l'ha lasciata, a meno che uno dei suoi strumenti sia in uso. Un clic sulla freccia mentre è aperta così la tiene aperta. Vale solo per il mouse; su uno schermo touch un tocco apre la barra come prima.
 
-{{ui:workspace.showStepNotices}}: dopo un passo come un'unione, un breve messaggio accanto al cubo di vista dice cosa è stato fatto e offre {{ui:shortcuts.undo}}. Disattivato, questi messaggi non compaiono; quelli che ti chiedono qualcosa o segnalano un problema compaiono comunque, e {{ui:editor.tool.undo}} nella barra multifunzione indica ancora il passo quando ci passi sopra.
+{{ui:workspace.showStepNotices}}: dopo un passo come un'unione, un breve messaggio in alto a sinistra nella vista dice cosa è stato fatto e offre {{ui:shortcuts.undo}}. Disattivato, questi messaggi non compaiono; quelli che ti chiedono qualcosa o segnalano un problema compaiono comunque, e {{ui:editor.tool.undo}} nella barra multifunzione indica ancora il passo quando ci passi sopra.
 
 {{ui:workspace.showHoverHints}}: le piccole etichette che compaiono quando il mouse si ferma su un pulsante, una maniglia o una freccia. Disattivate, non compaiono da nessuna parte; i punti interrogativi e la ricerca dei comandi ([[Ctrl]]+[[K]]) continuano a spiegare gli strumenti. Se sono spenti, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} qui sotto lascia i suggerimenti nella barra, nella barra della vista e nelle finestre e li toglie solo sopra la vista 3D e lo schizzo.
 

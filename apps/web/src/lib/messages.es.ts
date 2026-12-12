@@ -6473,7 +6473,7 @@ export const MESSAGES_ES: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Herramientas de medición en su propia barra",
   "workspace.measureBarHint": "La cinta métrica, la escuadra y el transportador están en una barra que se puede mover y plegar, en lugar de en la barra de vista.",
   "workspace.showStepNotices": "Mostrar un mensaje tras cada paso",
-  "workspace.showStepNoticesHint": "El mensaje breve junto al cubo de vista tras un paso como una unión, con su botón Deshacer. Desactívalo si estorba; los mensajes que te piden algo o informan de un problema siguen apareciendo, y Deshacer en la cinta sigue nombrando el paso al señalarlo.",
+  "workspace.showStepNoticesHint": "El mensaje breve en la esquina superior izquierda de la vista tras un paso como una unión, con su botón Deshacer. Desactívalo si estorba; los mensajes que te piden algo o informan de un problema siguen apareciendo, y Deshacer en la cinta sigue nombrando el paso al señalarlo.",
   "workspace.viewCubeKeepsTurn": "Superior e Inferior conservan el giro de la vista",
   "workspace.viewCubeKeepsTurnHint": "Un clic en Superior o Inferior del cubo de vista, o las teclas 5 y 6, mira recto hacia abajo o hacia arriba pero deja la vista girada como está, redondeada al cuarto de vuelta más cercano. Desactivado, el frente queda siempre abajo.",
   "workspace.startView": "Vista de arranque",

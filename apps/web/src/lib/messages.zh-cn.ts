@@ -6383,7 +6383,7 @@ export const MESSAGES_ZH_CN: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "测量工具使用单独的栏",
   "workspace.measureBarHint": "卷尺、直角尺和量角器放在可移动、可折叠的单独栏中，而不在视图栏中。",
   "workspace.showStepNotices": "每一步之后显示提示",
-  "workspace.showStepNoticesHint": "在合并等步骤之后，视图立方体旁边出现的简短提示及其撤销按钮。如果碍事可以关闭；需要你操作或报告问题的提示仍会出现，指向功能区中的撤销按钮时仍会显示该步骤。",
+  "workspace.showStepNoticesHint": "在合并等步骤之后，视图左上角出现的简短提示及其撤销按钮。如果碍事可以关闭；需要你操作或报告问题的提示仍会出现，指向功能区中的撤销按钮时仍会显示该步骤。",
   "workspace.viewCubeKeepsTurn": "顶面和底面保留视图的旋转",
   "workspace.viewCubeKeepsTurnHint": "点击视图立方体的顶面或底面，或按 5 和 6 键，会正对下方或上方，但保留视图当前的旋转，取整到最近的 90°。关闭时前面总在下方。",
   "workspace.startView": "起始视图",

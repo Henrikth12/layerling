@@ -6337,7 +6337,7 @@ export const MESSAGES_HU: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Mérőeszközök saját sávban",
   "workspace.measureBarHint": "A mérőszalag, a derékszög és a szögmérő egy mozgatható és becsukható sávban áll a nézetsáv helyett.",
   "workspace.showStepNotices": "Üzenet minden lépés után",
-  "workspace.showStepNoticesHint": "A rövid üzenet a nézetkocka mellett egy lépés, például egy egyesítés után, a Visszavonás gombjával. Kapcsold ki, ha zavar; azok az üzenetek, amelyek tőled várnak valamit vagy hibát jeleznek, továbbra is megjelennek, és a szalagon a Visszavonás továbbra is megnevezi a lépést, ha rámutatsz.",
+  "workspace.showStepNoticesHint": "A rövid üzenet a nézet bal felső részén egy lépés, például egy egyesítés után, a Visszavonás gombjával. Kapcsold ki, ha zavar; azok az üzenetek, amelyek tőled várnak valamit vagy hibát jeleznek, továbbra is megjelennek, és a szalagon a Visszavonás továbbra is megnevezi a lépést, ha rámutatsz.",
   "workspace.viewCubeKeepsTurn": "A Felül és Alul megtartja a nézet elforgatását",
   "workspace.viewCubeKeepsTurnHint": "A nézetkocka Felül vagy Alul lapjára kattintás, vagy az 5 és 6 billentyű, egyenesen lefelé vagy felfelé néz, de a nézetet úgy elforgatva hagyja, ahogy áll, a legközelebbi negyedfordulatra kerekítve. Kikapcsolva az eleje mindig alul van.",
   "workspace.startView": "Indulási nézet",

@@ -256,7 +256,7 @@ Skitsevisningen har sine egne farver: {{ui:workspace.sketchBackground}} for vind
 
 {{ui:workspace.viewBarOpensOnHover}}: en foldet visningsbjælke åbner, mens musen er over dens pil, og folder sammen igen kort efter, at musen har forladt den, medmindre et af dens værktøjer er i brug. Et klik på pilen, mens den er åben på denne måde, holder den åben. Det gælder kun musen; på en berøringsskærm åbner et tryk bjælken som før.
 
-{{ui:workspace.showStepNotices}}: efter et trin som en forening siger en kort besked ved siden af visningsterningen, hvad der skete, og tilbyder {{ui:shortcuts.undo}}. Slået fra bliver disse beskeder væk; beskeder, der vil have noget af dig eller melder et problem, vises stadig, og {{ui:editor.tool.undo}} i båndet nævner stadig trinnet, når du peger på det.
+{{ui:workspace.showStepNotices}}: efter et trin som en forening siger en kort besked øverst til venstre i visningen, hvad der skete, og tilbyder {{ui:shortcuts.undo}}. Slået fra bliver disse beskeder væk; beskeder, der vil have noget af dig eller melder et problem, vises stadig, og {{ui:editor.tool.undo}} i båndet nævner stadig trinnet, når du peger på det.
 
 {{ui:workspace.showHoverHints}}: de små skilte, der kommer frem, når musen hviler på en knap, et håndtag eller en pil. Slået fra bliver de væk overalt; spørgsmålstegnene og kommandosøgningen ([[Ctrl]]+[[K]]) forklarer stadig værktøjerne. Når de er slået fra, beholder {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} nedenunder teksterne i båndet, visningslinjen og vinduerne og fjerner dem kun over 3D-visningen og skitsen.
 

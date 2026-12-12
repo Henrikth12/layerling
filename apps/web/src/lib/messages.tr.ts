@@ -6331,7 +6331,7 @@ export const MESSAGES_TR: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Ölçüm araçları ayrı bir çubukta",
   "workspace.measureBarHint": "Şerit metre, gönye ve açıölçer görünüm çubuğu yerine taşıyabileceğiniz ve katlayabileceğiniz ayrı bir çubukta yer alır.",
   "workspace.showStepNotices": "Her adımdan sonra mesaj göster",
-  "workspace.showStepNoticesHint": "Birleştirme gibi bir adımdan sonra görünüm küpünün yanında Geri al düğmesiyle birlikte çıkan kısa mesaj. Engel oluyorsa kapatın; sizden bir işlem isteyen veya sorun bildiren mesajlar görünmeye devam eder ve şeritteki Geri al düğmesi üzerine geldiğinizde adımın adını göstermeyi sürdürür.",
+  "workspace.showStepNoticesHint": "Birleştirme gibi bir adımdan sonra görünümün sol üst köşesinde Geri al düğmesiyle birlikte çıkan kısa mesaj. Engel oluyorsa kapatın; sizden bir işlem isteyen veya sorun bildiren mesajlar görünmeye devam eder ve şeritteki Geri al düğmesi üzerine geldiğinizde adımın adını göstermeyi sürdürür.",
   "workspace.viewCubeKeepsTurn": "Üst ve Alt görünümün dönüşünü korur",
   "workspace.viewCubeKeepsTurnHint": "Görünüm küpünde Üst veya Alt'a tıklamak ya da 5 ve 6 tuşları doğrudan aşağı veya yukarı bakar, ancak görünümü en yakın çeyrek tura yuvarlayarak bulunduğu dönüşte tutar. Kapalıyken ön taraf her zaman alttadır.",
   "workspace.startView": "Başlangıç görünümü",

@@ -6383,7 +6383,7 @@ export const MESSAGES_ZH_TW: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "測量工具使用單獨的列",
   "workspace.measureBarHint": "捲尺、直角尺和量角器放在可移動、可收合的單獨列中，而不在檢視列中。",
   "workspace.showStepNotices": "每一步之後顯示提示",
-  "workspace.showStepNoticesHint": "在合併等步驟之後，視圖方塊旁邊出現的簡短提示及其復原按鈕。如果礙事可以關閉；需要你操作或回報問題的提示仍會出現，指向功能區中的復原按鈕時仍會顯示該步驟。",
+  "workspace.showStepNoticesHint": "在合併等步驟之後，視圖左上角出現的簡短提示及其復原按鈕。如果礙事可以關閉；需要你操作或回報問題的提示仍會出現，指向功能區中的復原按鈕時仍會顯示該步驟。",
   "workspace.viewCubeKeepsTurn": "頂面和底面保留視圖的旋轉",
   "workspace.viewCubeKeepsTurnHint": "點擊視圖立方體的頂面或底面，或按 5 和 6 鍵，會正對下方或上方，但保留視圖目前的旋轉，取整到最近的 90°。關閉時前面總在下方。",
   "workspace.startView": "起始視圖",

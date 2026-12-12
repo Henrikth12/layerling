@@ -254,7 +254,7 @@ A vista de esboço tem suas próprias cores: {{ui:workspace.sketchBackground}} p
 
 {{ui:workspace.viewBarOpensOnHover}}: uma barra de visualização recolhida abre enquanto o mouse estiver sobre a seta dela e se recolhe de novo pouco depois que o mouse sai dela, a menos que uma de suas ferramentas esteja em uso. Um clique na seta enquanto ela está aberta assim a mantém aberta. Funciona apenas com o mouse; em uma tela sensível ao toque, um toque abre a barra como antes.
 
-{{ui:workspace.showStepNotices}}: depois de um passo como uma união, uma mensagem curta ao lado do cubo de visualização diz o que foi feito e oferece {{ui:shortcuts.undo}}. Desligada, essas mensagens não aparecem; mensagens que pedem algo de você ou relatam um problema continuam aparecendo, e {{ui:editor.tool.undo}} na barra de opções continua nomeando o passo quando você aponta para ele.
+{{ui:workspace.showStepNotices}}: depois de um passo como uma união, uma mensagem curta no canto superior esquerdo da visualização diz o que foi feito e oferece {{ui:shortcuts.undo}}. Desligada, essas mensagens não aparecem; mensagens que pedem algo de você ou relatam um problema continuam aparecendo, e {{ui:editor.tool.undo}} na barra de opções continua nomeando o passo quando você aponta para ele.
 
 {{ui:workspace.showHoverHints}}: os pequenos rótulos que aparecem quando o mouse para sobre um botão, uma alça ou uma seta. Desligados, não aparecem em lugar nenhum; os pontos de interrogação e a busca de comandos ([[Ctrl]]+[[K]]) continuam explicando as ferramentas. Com elas desligadas, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} logo abaixo mantém as dicas na barra de opções, na barra de vista e nas janelas e as tira só sobre a vista 3D e o esboço.
 

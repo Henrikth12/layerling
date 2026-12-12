@@ -6364,7 +6364,7 @@ export const MESSAGES_RO: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Unelte de măsurare într-o bară proprie",
   "workspace.measureBarHint": "Ruleta, echerul și raportorul stau într-o bară pe care o poți muta și strânge, în loc să fie în bara de vizualizare.",
   "workspace.showStepNotices": "Arată un mesaj după fiecare pas",
-  "workspace.showStepNoticesHint": "Mesajul scurt de lângă cubul de vizualizare după un pas, de exemplu o unire, cu butonul lui Anulează. Oprește-l dacă te incomodează; mesajele care cer ceva de la tine sau raportează o problemă apar în continuare, iar Anulează din panglică tot numește pasul când treci cu mouse-ul peste el.",
+  "workspace.showStepNoticesHint": "Mesajul scurt din colțul din stânga sus al vizualizării după un pas, de exemplu o unire, cu butonul lui Anulează. Oprește-l dacă te incomodează; mesajele care cer ceva de la tine sau raportează o problemă apar în continuare, iar Anulează din panglică tot numește pasul când treci cu mouse-ul peste el.",
   "workspace.viewCubeKeepsTurn": "Sus și Jos păstrează rotirea vederii",
   "workspace.viewCubeKeepsTurnHint": "Un clic pe Sus sau Jos pe cubul de vizualizare, sau tastele 5 și 6, privește drept în jos sau în sus, dar păstrează vederea rotită așa cum e, rotunjită la cel mai apropiat sfert de rotire. Oprit, fața din față e mereu jos.",
   "workspace.startView": "Vedere de start",

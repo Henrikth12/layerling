@@ -6331,7 +6331,7 @@ export const MESSAGES_MS: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Alat pengukuran pada bar berasingan",
   "workspace.measureBarHint": "Pita pengukur, sesiku dan jangka sudut diletakkan pada bar yang boleh dialih dan dilipat, bukan pada bar pandangan.",
   "workspace.showStepNotices": "Paparkan mesej selepas setiap langkah",
-  "workspace.showStepNoticesHint": "Mesej ringkas di sebelah kubus pandangan selepas langkah seperti gabungan, bersama butang Buat asal. Matikan jika mengganggu; mesej yang memerlukan tindakan anda atau melaporkan masalah tetap dipaparkan. Butang Buat asal pada reben juga masih menunjukkan nama langkah apabila penunjuk diletakkan di atasnya.",
+  "workspace.showStepNoticesHint": "Mesej ringkas di bahagian kiri atas paparan selepas langkah seperti gabungan, bersama butang Buat asal. Matikan jika mengganggu; mesej yang memerlukan tindakan anda atau melaporkan masalah tetap dipaparkan. Butang Buat asal pada reben juga masih menunjukkan nama langkah apabila penunjuk diletakkan di atasnya.",
   "workspace.viewCubeKeepsTurn": "Pandangan Atas dan Bawah mengekalkan putaran paparan",
   "workspace.viewCubeKeepsTurnHint": "Klik Atas atau Bawah pada kubus pandangan, atau tekan kekunci 5 dan 6, akan melihat lurus dari atas atau bawah sambil mengekalkan putaran paparan semasa, dibundarkan kepada putaran suku terdekat. Jika dimatikan, bahagian hadapan sentiasa berada di bawah.",
   "workspace.startView": "Paparan permulaan",

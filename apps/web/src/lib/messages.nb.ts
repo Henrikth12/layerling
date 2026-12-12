@@ -6364,7 +6364,7 @@ export const MESSAGES_NB: Partial<Record<MessageKey, string>> = {
   "workspace.measureBar": "Måleverktøy i en egen linje",
   "workspace.measureBarHint": "Målebånd, vinkelhake og vinkelmåler står i en linje du kan flytte og folde sammen, i stedet for i visningslinjen.",
   "workspace.showStepNotices": "Vis en melding etter hvert trinn",
-  "workspace.showStepNoticesHint": "Den korte meldingen ved siden av visningskuben etter et trinn som for eksempel en sammenslåing, med sin «Angre»-knapp. Slå av hvis den er i veien; meldinger som ber om noe fra deg eller melder om et problem, vises fortsatt, og «Angre» i verktøybåndet nevner fortsatt trinnet når du peker på den.",
+  "workspace.showStepNoticesHint": "Den korte meldingen øverst til venstre i visningen etter et trinn som for eksempel en sammenslåing, med sin «Angre»-knapp. Slå av hvis den er i veien; meldinger som ber om noe fra deg eller melder om et problem, vises fortsatt, og «Angre» i verktøybåndet nevner fortsatt trinnet når du peker på den.",
   "workspace.viewCubeKeepsTurn": "Topp og Bunn beholder dreiningen av visningen",
   "workspace.viewCubeKeepsTurnHint": "Et klikk på Topp eller Bunn på visningskuben, eller tastene 5 og 6, ser rett ned eller opp, men beholder visningen dreid slik den står, avrundet til nærmeste kvart omdreining. Når dette er av, er forsiden alltid nederst.",
   "workspace.startView": "Startvisning",

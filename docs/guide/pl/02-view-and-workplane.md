@@ -255,7 +255,7 @@ Widok szkicu ma własne kolory: {{ui:workspace.sketchBackground}} dla okna wokó
 
 {{ui:workspace.viewBarOpensOnHover}}: zwinięty pasek widoku otwiera się, gdy mysz jest nad jego strzałką, i zwija się ponownie chwilę po tym, jak mysz go opuści, chyba że używasz jednego z jego narzędzi. Kliknięcie strzałki, gdy jest tak otwarty, pozostawia go otwartym. Działa tylko z myszą; na ekranie dotykowym pasek otwiera stuknięcie, jak dotąd.
 
-{{ui:workspace.showStepNotices}}: po kroku takim jak połączenie krótki komunikat obok kostki widoku mówi, co zrobiono, i proponuje {{ui:shortcuts.undo}}. Po wyłączeniu te komunikaty się nie pojawiają; komunikaty, które czegoś od ciebie chcą lub zgłaszają problem, nadal się pojawiają, a {{ui:editor.tool.undo}} na wstążce nadal podaje krok po najechaniu.
+{{ui:workspace.showStepNotices}}: po kroku takim jak połączenie krótki komunikat w lewym górnym rogu widoku mówi, co zrobiono, i proponuje {{ui:shortcuts.undo}}. Po wyłączeniu te komunikaty się nie pojawiają; komunikaty, które czegoś od ciebie chcą lub zgłaszają problem, nadal się pojawiają, a {{ui:editor.tool.undo}} na wstążce nadal podaje krok po najechaniu.
 
 {{ui:workspace.showHoverHints}}: małe etykiety, które pojawiają się, gdy mysz zatrzyma się na przycisku, uchwycie lub strzałce. Po wyłączeniu nie pojawiają się nigdzie; narzędzia nadal objaśniają znaki zapytania i wyszukiwarka poleceń ([[Ctrl]]+[[K]]). Gdy są wyłączone, {{ui:workspace.hoverHintsOffOnWorkplaneOnly}} poniżej zostawia podpowiedzi na wstążce, pasku widoku i w oknach, a usuwa je tylko nad widokiem 3D i szkicem.
 
