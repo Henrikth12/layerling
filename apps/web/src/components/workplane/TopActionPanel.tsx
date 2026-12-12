@@ -759,20 +759,25 @@ export function TopActionPanel({
             </section>
           ) : null}
 
-          {exportFormat === "3mf" && exportColors.length > 1 ? (
+          {/* One colour shows here too when it goes in under a number of its own, so the unused filaments before it can be seen
+              and numbered in order again (Antigravity round 37). */}
+          {exportFormat === "3mf" && (exportColors.length > 1 || (exportColors.length === 1 && filamentSlotList.length > 1)) ? (
             <section className="export-setting-section export-colors-section" data-help-section="exporting">
               <div className="export-section-heading">
                 <div>
                   <strong>{t("export.colors.title")}</strong>
                   {/* With a number no colour takes, the colours are no longer filaments 1 to n (Antigravity, #2636). */}
-                  <span>{filamentSlotList.length > exportColors.length ? t("export.colors.hintNumbered", { count: exportColors.length }) : t("export.colors.hint", { count: exportColors.length })}</span>
+                  {exportColors.length > 1 ? (
+                    <span>{filamentSlotList.length > exportColors.length ? t("export.colors.hintNumbered", { count: exportColors.length }) : t("export.colors.hint", { count: exportColors.length })}</span>
+                  ) : null}
                 </div>
               </div>
               {/* Each colour as the filament it goes in as; a number no colour takes is an unused filament (#2636). */}
               <ol className="export-color-list">
                 {filamentSlotList.map((color, index) => (color ? (
                   <li key={color} title={onSetExportFilament ? t("export.colors.filamentHint") : color}>
-                    {onSetExportFilament ? (
+                    {/* A colour past the last number a select offers (more than 32 colours) shows its number as it is. */}
+                    {onSetExportFilament && index + 1 <= MAX_FILAMENT_NUMBER ? (
                       <select
                         className="export-color-number-select"
                         aria-label={t("export.colors.filament", { color })}
@@ -806,7 +811,7 @@ export function TopActionPanel({
                   ) : null}
                 </div>
               ))}
-              {onReplaceExportColor ? (
+              {onReplaceExportColor && exportColors.length > 1 ? (
                 <div className="export-color-combine" title={t("export.colors.combineHint")}>
                   <span>{t("export.colors.combine")}</span>
                   <select aria-label={t("export.colors.combineFrom")} value={exportColors.includes(combineFrom) ? combineFrom : ""} onChange={(event) => setCombineFrom(event.target.value)}>

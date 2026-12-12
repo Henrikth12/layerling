@@ -105,6 +105,12 @@ const SHAPE_KINDS = new Set([
   "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "archPart", "pictureFrame", "windowFrame", "vesaPlate", "pipeClamp", "cagedLadder", "entryStairs", "polygon", "icosahedron", "ruler", "mesh",
 ]);
 
+/** A pulley's number settings (types/layerling.ts), checked on reading a design. */
+const PULLEY_NUMBER_KEYS = [
+  "pulleyDiameter", "pulleyGrooveAngle", "pulleyGrooveDepth", "pulleyGrooveWidth", "pulleyRopeDiameter", "pulleyThrustRingHeight",
+  "pulleyThrustRingDiameter", "pulleyBearingCount", "pulleyBeltWidth", "pulleyFlange", "pulleyFlangeRise", "pulleyHubHeight", "pulleyHubDiameter",
+] as const;
+
 const FEATURE_TYPES = new Set([
   "group", "boolean-subtraction", "boolean-intersection", "mirror", "sketch-extrusion", "sketch-revolve", "sketch-sweep", "fillet", "chamfer", "chamfillet", "shell", "delete-face", "offset",
 ]);
@@ -2561,6 +2567,21 @@ function validateShapeDefinition(definition: Record<string, unknown>, label: str
   }
   if (kind === "cove" && definition.coveLand !== undefined && finiteNumber(definition.coveLand, `${label}.coveLand`) < 0) {
     throw new Error(`${label}.coveLand must not be below 0`);
+  }
+  if (kind === "pulley") {
+    // A pulley (lib/pulleyGeometry): its numbers are brought within their limits, and a groove or bearing it does not
+    // know reads as the default, when it is built; so only a value of the wrong type is refused: a setting that is no
+    // number, a switch that is no boolean, a groove or bearing that is no name (Antigravity round 37). Null reads as
+    // not set, as the pulley reads it (a number that was NaN is written as null).
+    for (const key of PULLEY_NUMBER_KEYS) {
+      if (definition[key] !== undefined && definition[key] !== null) finiteNumber(definition[key], `${label}.${key}`);
+    }
+    if (definition.pulleyThrustRing !== undefined && definition.pulleyThrustRing !== null && typeof definition.pulleyThrustRing !== "boolean") {
+      throw new Error(`${label}.pulleyThrustRing must be a boolean`);
+    }
+    for (const key of ["pulleyGroove", "pulleyBearing"] as const) {
+      if (definition[key] !== undefined && definition[key] !== null && typeof definition[key] !== "string") throw new Error(`${label}.${key} must be a name`);
+    }
   }
   if (kind === "vesaPlate") {
     // A VESA plate (lib/vesaPlate): the pattern is 75 or 100 (anything else reads as 75), the hole and the corner are brought within their limits when it is built; only what is no number or is out of sense is refused.

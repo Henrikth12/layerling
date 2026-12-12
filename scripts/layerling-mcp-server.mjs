@@ -69,7 +69,9 @@ async function bridgeCommand(action, args = {}, defaultTimeoutMs = 15000) {
     }
   }
 
-  const commandTimeoutMs = typeof timeoutMs === "number" ? timeoutMs : defaultTimeoutMs;
+  // Held to what the bridge waits at most (1 s to 5 min, layerlingMcpStore.ts): a negative or endless timeoutMs made
+  // AbortSignal.timeout throw, and that read as "Cannot reach Layerling" (Antigravity round 37).
+  const commandTimeoutMs = typeof timeoutMs === "number" && Number.isFinite(timeoutMs) ? Math.max(1000, Math.min(timeoutMs, 300000)) : defaultTimeoutMs;
   const response = await bridgeFetch({
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -1939,6 +1939,17 @@ function handle_copy(string $root, string $folder, string $requestedName): void
     }
 
     $copyPath = $folder . DIRECTORY_SEPARATOR . $copyFileName;
+    // Only the spelling differs ("box" to "Box"): a file system that ignores case
+    // finds the original under the copy's name, and its lock under the copy's
+    // lock, and answered "being changed by someone else" (Antigravity round 37).
+    // There the name is taken by the original itself; one that minds case goes on
+    // as for any other name.
+    $sameNameInOtherCase = function_exists('mb_strtolower')
+        ? mb_strtolower($copyFileName, 'UTF-8') === mb_strtolower($fileName, 'UTF-8')
+        : strcasecmp($copyFileName, $fileName) === 0;
+    if ($sameNameInOtherCase && file_exists($copyPath)) {
+        fail('A project of that name is already in that folder', 409);
+    }
     // The lock is taken before the question, so a save under the same name cannot
     // slip in between the question below and the write after it.
     acquire_lock($copyPath);
@@ -1948,6 +1959,8 @@ function handle_copy(string $root, string $folder, string $requestedName): void
     // Copied beside it under a hidden name and put in place in one step, as a save is: a list read while a large
     // design is being copied does not show half of it, and a copy that breaks off (a full disk) leaves nothing behind.
     $copyTemporary = $folder . DIRECTORY_SEPARATOR . '.' . $copyFileName . '.' . bin2hex(random_bytes(8)) . '.tmp';
+    // A copy cut off by the time limit is taken away when the request ends, as a half-written upload is.
+    cleanup_later($copyTemporary);
     if (!@copy($filePath, $copyTemporary) || !@rename($copyTemporary, $copyPath)) {
         @unlink($copyTemporary);
         fail('The project could not be duplicated', 500);

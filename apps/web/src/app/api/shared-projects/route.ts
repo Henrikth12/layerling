@@ -913,6 +913,12 @@ async function copyProject(root: string, folder: string, requestedName: string, 
     }
 
     const copyPath = path.join(folder, copyFileName);
+    // Only the spelling differs ("box" to "Box"): a file system that ignores case finds the original under the copy's
+    // name, and its lock under the copy's lock, and answered "being changed by someone else" (Antigravity round 37).
+    // There the name is taken by the original itself; one that minds case goes on as for any other name.
+    if (copyFileName.toLowerCase() === fileName.toLowerCase() && await fs.lstat(copyPath).then(() => true, () => false)) {
+      throw new RequestFailure("A project of that name is already in that folder", 409);
+    }
     copyLock = await acquireLock(copyPath);
     if (await fs.lstat(copyPath).then(() => true, () => false)) {
       throw new RequestFailure("A project of that name is already in that folder", 409);

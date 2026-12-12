@@ -192,7 +192,8 @@ export const ERROR_RULES: ErrorRule[] = [
   { pattern: /Invalid (thumbnail|project id)/i, key: "error.thumbnailInvalid" },
   { pattern: /Thumbnail image is too large/i, key: "error.thumbnailTooLarge" },
   { pattern: /Project thumbnails require a same-origin/i, key: "error.thumbnailSameOrigin" },
-  { pattern: /Could not save (project )?thumbnail/i, key: "error.thumbnailSave" },
+  // The picture of a design for the server, taken in the editor and made ready in the overview (Antigravity round 37).
+  { pattern: /Could not save (project )?thumbnail|Could not capture the current project preview|Could not prepare the shared project thumbnail/i, key: "error.thumbnailSave" },
   // Hollow and Offset from MCP and the editor's own paths say what the panels say (cadShell.ts, cadModifierRuntime.ts).
   { pattern: /The walls cannot be this thick for this body|Choose a thinner wall/i, key: "shell.errorTooThick" },
   { pattern: /This body cannot be hollowed with any wall thickness/i, key: "shell.errorCannotHollow" },
