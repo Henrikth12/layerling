@@ -899,7 +899,8 @@ function withoutOpenedMesh(cad: OcctKernel, merged: ShapeHandle, unmerged: Shape
   try {
     const faces = cad.subShapeCount(merged, "face");
     // Nothing was merged: nothing to take back. Large bodies are not meshed twice for it.
-    if (faces > 400 || faces === cad.subShapeCount(unmerged, "face")) return merged;
+    const before = cad.subShapeCount(unmerged, "face");
+    if (faces > 400 || before > 400 || faces === before) return merged;
     const open = openIn(merged);
     if (open <= 4) return merged;
     // Taken back only when it is a valid body with a closed mesh (a few stray open edges are the kernel's, #2195).
