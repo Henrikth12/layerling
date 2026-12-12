@@ -344,7 +344,9 @@ export function pulleyMeasures(shape: PulleySource): PulleyMeasures {
     const fitsBodyRadial = seatRadius <= rootRadius - MIN_PULLEY_WALL + 1e-9;
     const fitsSingleAxial = bodyHeight >= bearingSpec.width - 1e-9;
     const fitsDoubleAxial = bodyHeight >= 2 * bearingSpec.width + MIN_BEARING_SHOULDER - 1e-9;
-    const singleReachesHub = hubHeight > 0 && bearingSpec.width > 2 * flange + beltWidth + 1e-9;
+    // A single seat without a shoulder is cut through the whole height, hub included, so the hub must take it then too.
+    const singleHasShoulder = bodyHeight >= bearingSpec.width + MIN_BEARING_SHOULDER - 1e-9;
+    const singleReachesHub = hubHeight > 0 && (!singleHasShoulder || bearingSpec.width > 2 * flange + beltWidth + 1e-9);
     const hubCanTakeSeat = hubHeight === 0 || hubLimit >= seatRadius + MIN_PULLEY_WALL - 1e-9;
 
     bearingDoubleFits = fitsBodyRadial && fitsDoubleAxial && hubCanTakeSeat;
@@ -369,7 +371,7 @@ export function pulleyMeasures(shape: PulleySource): PulleyMeasures {
         throughRadius,
         depth: bearingSpec.width,
         bothEnds,
-        hasShoulder: bothEnds || bodyHeight >= bearingSpec.width + MIN_BEARING_SHOULDER - 1e-9,
+        hasShoulder: bothEnds || singleHasShoulder,
       };
     }
     const boreLimit = Math.max(0, Math.min(rootRadius, hubHeight > 0 ? hubRadius : Infinity) - MIN_PULLEY_WALL);
