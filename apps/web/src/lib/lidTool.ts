@@ -1189,6 +1189,14 @@ export function lidLatchMargin(sides: readonly { turn: number }[], span: number)
   return sides.some(({ turn }) => turns.has((((turn + 90) % 360) + 360) % 360)) ? span / 2 : 0;
 }
 
+/**
+ * How far a slider latch's dovetail slot sits below the middle of its 9 mm rail: none up to a play of 0.3 mm, then as much as
+ * keeps 0.3 mm of the rail over the slot's deepest, widest point (the rail's slope below leaves far more there).
+ */
+export function sliderSlotDrop(play: number) {
+  return Math.max(0, 2 * play - 0.6);
+}
+
 /** Whether the top rim can be rounded or chamfered: a screw or bayonet cap, round as it is (Discussion #1426). */
 export function lidTopEdgeFits(options: Pick<LidOptions, "type">) {
   return options.type === "screw" || options.type === "bayonet";
@@ -4332,7 +4340,10 @@ function lidForStandingSolid(runtime: ManifoldToplevel, body: ManifoldSolid, giv
       if (options.type !== "flat") {
         // Down to the lid's lowest point, a cap's rim's (a screw cap's reaches as far as its thread): the foot and the rim
         // both stand on the plate as the lid prints upright, nothing over thin air.
-        const footBottom = Math.min(top - options.depth, made.boundingBox().min[2]);
+        // A screw or bayonet cap's rim is as deep as its plan makes it, not `depth` (kept from another type, not shown for
+        // these): its own lowest point.
+        const turnedRim = options.type === "screw" || options.type === "bayonet";
+        const footBottom = turnedRim ? made.boundingBox().min[2] : Math.min(top - options.depth, made.boundingBox().min[2]);
         // As deep as the opening stays as wide: cut at the foot's bottom too.
         const cutLow = keep(created, up.slice(footBottom + 0.01));
         const lower = keep(created, filled(runtime, cutLow, created).subtract(cutLow));
@@ -5012,7 +5023,10 @@ function lidForStandingSolid(runtime: ManifoldToplevel, body: ManifoldSolid, giv
       const noseOut = 4;
       const noseDown = 7;
       const pocketDepth = 1.6;
-      // The dovetail key and its slot fit in the rail with 0.6 mm to spare above and below.
+      // The dovetail key and its slot fit in the rail. The slot reaches keyW / 2 + keyD + 2 * play above its middle where it
+      // is deepest, under the rail's flat top: 0.9 mm less twice the play to spare there (below, the rail's slope to the wall
+      // leaves 2.7 mm less the play). From a play of 0.3 mm on, the slot moves down so that 0.3 mm stays above it; at 0.45 mm
+      // and more it would cut through the rail's top otherwise.
       const keyW = 3.6;
       const keyD = 1.8;
       const railH = 9;
@@ -5029,7 +5043,7 @@ function lidForStandingSolid(runtime: ManifoldToplevel, body: ManifoldSolid, giv
       const cube = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => keep(created, keep(created, runtime.Manifold.cube([Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)])).translate([Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)]));
       // A prism along x of a profile in (out, z), out from the face at `front`.
       const along = (front: number, points: [number, number][], x0: number, x1: number) => keep(created, keep(created, keep(created, keep(created, new runtime.CrossSection([points.map(([o, z]): [number, number] => [front - o, z])], "NonZero")).extrude(x1 - x0)).rotate([90, 0, 90])).translate([x0, 0, 0]));
-      const slotMid = (zR0 + zR1) / 2;
+      const slotMid = (zR0 + zR1) / 2 - sliderSlotDrop(g);
       // Straight from `back` in front of the rail's face to the face, then widening at exactly 45 degrees to the depth, so
       // the slot's upper flank prints without support.
       const dovetail = (front: number, grow: number, back: number, x0: number, x1: number) => {
