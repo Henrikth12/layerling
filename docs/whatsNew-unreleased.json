@@ -40,5 +40,19 @@
       "en": "Like the ribbon, the view bar can now be thinned out: under Settings > Ribbon, \"Buttons in the view bar\" lists every button with a tick. Take out what you never use; a group with no button left disappears, and Show all brings everything back. The keys and the command search still run what you took out.\n\nThe short messages after a step also stay at the top left of the view, wherever you put the view cube; the settings and the guide now say so.",
       "de": "Wie das Menüband lässt sich jetzt auch die Ansichtsleiste ausdünnen: In den Einstellungen unter Menüband listet \"Knöpfe in der Ansichtsleiste\" jeden Knopf mit einem Haken. Nimm heraus, was du nie brauchst; eine Gruppe ohne Knopf verschwindet, und Alle zeigen holt alles zurück. Die Tasten und die Befehlssuche führen weiter aus, was du herausgenommen hast.\n\nDie kurzen Meldungen nach einem Schritt bleiben außerdem oben links in der Ansicht, wo auch immer der Ansichtswürfel liegt; Einstellungen und Anleitung sagen das jetzt."
     }
+  },
+  {
+    "topic": {
+      "en": "Fixes",
+      "de": "Fehlerbehebungen"
+    },
+    "title": {
+      "en": "Slider lids with more play, mirrored STEP parts",
+      "de": "Schiebedeckel mit mehr Spiel, gespiegelte STEP-Teile"
+    },
+    "body": {
+      "en": "A slider latch set to more than 0.3 mm play no longer has its slot cut through the rail: the slot sits lower, so 0.3 mm of rail stays above it. A stacking foot on a screw or bayonet lid ends at the lid's rim.\n\nA mirrored part of a STEP assembly, such as the left one of a pair, no longer comes in inside out, and parts whose names hold a # or an apostrophe keep their colours.\n\nAlso fixed:\n– Shelf ledges in a box with a stacking foot or Gridfinity floor sit on the raised floor.\n– A stamping die no longer puts punch and die in the same place.\n– A group opened for editing stays whole when you look at the history meanwhile.\n– Pressing Delete while dragging a body no longer leaves a wrong step in Undo.\n– Workspace profiles you import show up at once and are not deleted with another one.",
+      "de": "Ein Schieberiegel mit mehr als 0,3 mm Spiel bekommt seine Nut nicht mehr durch die Schiene geschnitten: Die Nut sitzt tiefer, sodass 0,3 mm Schiene darüber bleiben. Ein Stapelfuß auf einem Schraub- oder Bajonettdeckel endet am Deckelrand.\n\nEin gespiegeltes Teil einer STEP-Baugruppe, etwa das linke eines Paars, kommt nicht mehr von innen nach außen gekehrt herein, und Teile mit # oder Apostroph im Namen behalten ihre Farben.\n\nAußerdem behoben:\n– Regalauflagen in einer Box mit Stapelfuß oder Gridfinity-Boden sitzen auf dem angehobenen Boden.\n– Ein Präge- und Stanzwerkzeug legt Stempel und Matrize nicht mehr an dieselbe Stelle.\n– Eine zum Bearbeiten geöffnete Gruppe bleibt ganz, wenn du zwischendurch in den Verlauf schaust.\n– Entf während des Ziehens eines Körpers hinterlässt keinen falschen Schritt mehr im Rückgängig.\n– Importierte Arbeitsbereich-Profile erscheinen sofort und werden nicht mit einem anderen gelöscht."
+    }
   }
 ]
