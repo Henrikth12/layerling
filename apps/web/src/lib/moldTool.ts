@@ -1772,8 +1772,10 @@ function coreMold(
   let sleeve = k(block(runtime, created, lo, hi).subtract(filled));
   let base = k(block(runtime, created, [lo[0], lo[1], plate], [hi[0], hi[1], plate + options.floor]).add(core));
   let keys = 0;
-  const kr = options.keySize / 2;
-  if (options.keys) {
+  // No deeper than the sleeve leaves room for under each hole's tip (a low vessel's sleeve had the holes through it); a
+  // sleeve too low for a cone of 3 mm gets none, as the two-part mold.
+  const kr = Math.min(options.keySize / 2, plate - z0 - KEY_SKIN - options.keyFit * Math.SQRT2 - 0.01);
+  if (options.keys && kr >= 1.5) {
     // Cones on the plate, one in each corner, the fourth smaller, into holes in the sleeve's end.
     const corners: [number, number, number][] = [[lo[0] + m / 2, lo[1] + m / 2, kr], [hi[0] - m / 2, lo[1] + m / 2, kr], [hi[0] - m / 2, hi[1] - m / 2, kr], [lo[0] + m / 2, hi[1] - m / 2, kr * 0.6]];
     base = k(base.add(unionOf(runtime, created, corners.map(([x, y, radius]) => hanging(runtime, created, x, y, plate + 0.01, radius + 0.01, radius)))));
@@ -2653,9 +2655,10 @@ export function moldForSolid(runtime: ManifoldToplevel, body: ManifoldSolid, giv
         const pr = options.pinDiameter / 2;
         const inset = pinRoom / 2 + 1;
         const corners: [number, number, number][] = [[plate[0] + inset, plate[1] + inset, pr], [plate[2] - inset, plate[1] + inset, pr], [plate[2] - inset, plate[3] - inset, pr], [plate[0] + inset, plate[3] - inset, Math.max(1.2, pr * 0.65)]];
-        // Only where the pin stays clear of the outline and its cavity.
+        // Only where the pin stays clear of the outline and its cavity (the die's hole sits where the pin lands once the die
+        // is turned over, mirrored about the plate's middle like the cavity).
         const clear = corners.filter(([x, y, radius]) => keep(created, keep(created, keep(created, runtime.CrossSection.circle(radius + options.pinFit + 1, 32)).translate([x, y])).intersect(keep(created, outline.offset(c + 1, "Round", 2, 48)))).area() < 1e-3
-          && keep(created, keep(created, keep(created, runtime.CrossSection.circle(radius + options.pinFit + 1, 32)).translate([x, y])).intersect(hollow)).area() < 1e-3);
+          && keep(created, keep(created, keep(created, runtime.CrossSection.circle(radius + options.pinFit + 1, 32)).translate([x, 2 * middleY - y])).intersect(hollow)).area() < 1e-3);
         if (clear.length < corners.length) warnings.push("pinsLeftOut");
         if (clear.length) {
           punch = keep(created, punch.add(unionOf(runtime, created, clear.map(([x, y, radius]) => upright(runtime, created, x, y, b - 0.01, h + 4, radius)))));
@@ -2677,7 +2680,9 @@ export function moldForSolid(runtime: ManifoldToplevel, body: ManifoldSolid, giv
       : undefined;
     const placed: MoldPart[] = parts.map(({ role, solid: made, number }) => {
       const named = number !== undefined ? { role, number } : { role };
-      if (!layout || options.output === "assembled") {
+      // A die is not closed round a master: its punch and die are made apart, the die to be turned over onto the punch, so
+      // "assembled" (set for a two-part mold and kept when the kind changes) would put both in the same space.
+      if (!layout || (options.output === "assembled" && options.kind !== "die")) {
         // Closed round the master, turned back from the opening's frame.
         const back = keep(created, made.transform(frameFrom));
         const scene = keep(created, back.transform(UP_TO_SCENE));
