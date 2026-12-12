@@ -317,6 +317,7 @@ import { localizedError } from "@/lib/userErrors";
 import { alignNaturalCenter, type AlignPoint } from "@/lib/alignCenter";
 import { cylinderToEllipsePatch } from "@/lib/cylinderToEllipse";
 import { revolveBodyStretch, scaledRevolveSketchProfile, scaledRevolveSettings, sketchBodyStretch, stretchedSketchProfile } from "@/lib/sketchResize";
+import { waitWhile, type WaitWhileOutcome } from "@/lib/waitWhile";
 import { silhouetteSketchProfile } from "@/lib/sketchCadProfile";
 import { svgSketchIsClosed, svgSketchMatchesMesh, untangledSketchProfile, withoutSliverRings } from "@/lib/svgSketch";
 import { imageTraceProfile, sketchGeometryFromTrace, type TracedSize } from "@/lib/sketchImageTrace";
@@ -4505,7 +4506,7 @@ export function LayerlingEditor({
   const cadModifierWorkerRestartRef = useRef<() => Worker | null>(() => null);
   const lastMcpErrorRef = useRef<string | null>(null);
   const executeMcpCommandRef = useRef<((command: LayerlingMcpCommand) => Promise<unknown>) | null>(null);
-  const waitForSketchRebuildsRef = useRef<(() => Promise<void>) | null>(null);
+  const waitForSketchRebuildsRef = useRef<((stopped: () => boolean) => Promise<WaitWhileOutcome>) | null>(null);
 
   const clearCadModifierWatchdog = useCallback((requestId?: number) => {
     const active = cadModifierWatchdogRef.current;
@@ -12961,16 +12962,14 @@ export function LayerlingEditor({
    * Discussion #2591: a sketch body resized by the AI bridge is built again a moment later, by the effect below. A command
    * sent at once after it (hollow_object straight after update_object set a new height) took the body as it was before
    * the rebuild and failed ("no flat top face"). The bridge waits for that rebuild before the next command, at most
-   * SKETCH_REBUILD_WAIT_MS, and not while a tool holds the rebuild back.
+   * SKETCH_REBUILD_WAIT_MS, and not while a tool holds the rebuild back. It stops at once when the bridge stops (the
+   * editor closed meanwhile), and the command is then not run (Antigravity, #2591 round 1).
    */
-  const waitForSketchRebuilds = useCallback(async () => {
-    const pending = () => !sketchRebuildHeldRef.current && shapesRef.current.some((shape) => (sketchBodyStretch(shape) || revolveBodyStretch(shape)?.kind === "round")
-      && !sketchRebuildFailedRef.current.has(projectShapesFingerprint([shape])));
-    const until = Date.now() + SKETCH_REBUILD_WAIT_MS;
-    while ((pending() || sketchRebuildBusyRef.current) && Date.now() < until) {
-      await new Promise((resolve) => window.setTimeout(resolve, 100));
-    }
-  }, []);
+  const waitForSketchRebuilds = useCallback((stopped: () => boolean) => waitWhile(
+    () => sketchRebuildBusyRef.current || (!sketchRebuildHeldRef.current && shapesRef.current.some((shape) => (sketchBodyStretch(shape) || revolveBodyStretch(shape)?.kind === "round")
+      && !sketchRebuildFailedRef.current.has(projectShapesFingerprint([shape])))),
+    { maxMs: SKETCH_REBUILD_WAIT_MS, stopped },
+  ), []);
   useEffect(() => {
     if (projectInteractionActive || edgeModifier || shellTool || deleteFaceTool || sketchActive || sketchRebuildBusyRef.current) return;
     const stale = shapes.find((shape) => (sketchBodyStretch(shape) || revolveBodyStretch(shape)?.kind === "round") && !sketchRebuildFailedRef.current.has(projectShapesFingerprint([shape])));
@@ -24159,7 +24158,7 @@ export function LayerlingEditor({
           if (command) {
             try {
               commitRefusalRef.current = null;
-              await waitForSketchRebuildsRef.current?.();
+              if (await waitForSketchRebuildsRef.current?.(() => stopped) === "stopped") return;
               const data = await executeMcpCommandRef.current?.(command);
               // The editor refused the change on its way in (the History view was opened meanwhile, a shape lock):
               // the command did not happen, whatever its handler built (Antigravity round 31).

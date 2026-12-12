@@ -226,9 +226,11 @@ async function callTool(name, args) {
     case "layerling_delete_faces":
       return bridgeCommand("delete_faces", args, 90000);
     case "layerling_hollow_object":
-      return bridgeCommand("hollow_object", args, 90000);
+      // A large body of many exact parts takes minutes to prepare and hollow (Discussion #2591): the bridge's most by default.
+      return bridgeCommand("hollow_object", args, 300000);
     case "layerling_offset_object":
-      return bridgeCommand("offset_object", args, 90000);
+      // A large body of many exact parts takes minutes to prepare and hollow (Discussion #2591): the bridge's most by default.
+      return bridgeCommand("offset_object", args, 300000);
     case "layerling_cut_out":
       return bridgeCommand("cut_out", args, 90000);
     case "layerling_punch":

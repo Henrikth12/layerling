@@ -8,6 +8,7 @@ import {
   cadModifierPrepareTimeoutMs,
   cadModifierShellTimeoutMs,
 } from "@/lib/cadModifierRuntime";
+import { waitWhile } from "@/lib/waitWhile";
 
 // Discussion #2591: the word "Pottery" from a DXF (7 script letters and 14 holes, all exact BREP bodies) grouped into one
 // body timed out before it was hollowed, and the AI bridge hollowed a resized sketch body before it was built again.
@@ -35,10 +36,47 @@ describe("hollowing a large body (Discussion #2591)", () => {
   });
 
   it("lets the AI bridge wait for a resized sketch body to be built again before the next command", () => {
-    const poll = source.indexOf("await waitForSketchRebuildsRef.current?.();");
+    const wait = source.indexOf('if (await waitForSketchRebuildsRef.current?.(() => stopped) === "stopped") return;');
     const run = source.indexOf("const data = await executeMcpCommandRef.current?.(command);");
-    expect(poll).toBeGreaterThan(0);
-    expect(run).toBeGreaterThan(poll);
+    expect(wait).toBeGreaterThan(0);
+    expect(run).toBeGreaterThan(wait);
     expect(source).toContain("waitForSketchRebuildsRef.current = waitForSketchRebuilds;");
+  });
+});
+
+describe("waiting while something is pending (Discussion #2591)", () => {
+  // A clock that moves only when the wait sleeps, so nothing here takes real time.
+  const clock = () => {
+    let time = 0;
+    return { now: () => time, sleep: async (ms: number) => { time += ms; } };
+  };
+
+  it("does not wait at all when nothing is pending", async () => {
+    const { now, sleep } = clock();
+    const naps: number[] = [];
+    expect(await waitWhile(() => false, { maxMs: 20_000, now, sleep: async (ms) => { naps.push(ms); await sleep(ms); } })).toBe("done");
+    expect(naps).toEqual([]);
+  });
+
+  it("waits until the rebuild is done, step by step", async () => {
+    const { now, sleep } = clock();
+    let checks = 0;
+    expect(await waitWhile(() => ++checks <= 3, { maxMs: 20_000, stepMs: 100, now, sleep })).toBe("done");
+    expect(now()).toBe(300);
+  });
+
+  it("gives up after its limit when the rebuild never comes", async () => {
+    const { now, sleep } = clock();
+    expect(await waitWhile(() => true, { maxMs: 20_000, stepMs: 100, now, sleep })).toBe("timedOut");
+    expect(now()).toBe(20_000);
+  });
+
+  it("stops at once when the editor closes meanwhile, before anything runs", async () => {
+    const { now, sleep } = clock();
+    let closed = false;
+    const outcome = waitWhile(() => true, { maxMs: 20_000, stepMs: 100, now, stopped: () => closed, sleep: async (ms) => { await sleep(ms); if (now() >= 500) closed = true; } });
+    expect(await outcome).toBe("stopped");
+    expect(now()).toBe(500);
+    expect(await waitWhile(() => true, { maxMs: 20_000, now, stopped: () => true, sleep })).toBe("stopped");
   });
 });
