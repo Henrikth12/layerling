@@ -185,8 +185,8 @@ export function buildSettingsFile(
     format: SETTINGS_FILE_FORMAT,
     version: SETTINGS_FILE_VERSION,
     savedAt: now.toISOString(),
-    // A design's plates are its own, as in "Make default".
-    workspace: { ...normalizeWorkspaceSettings(workspace), plates: undefined, filaments: undefined },
+    // A design's plates (and how many sit in a row) are its own, as in "Make default".
+    workspace: { ...normalizeWorkspaceSettings(workspace), plates: undefined, platesPerRow: undefined, filaments: undefined },
     snap: normalizeSnapGrid(snap, DEFAULT_SNAP_GRID),
     browser,
   };
@@ -218,7 +218,7 @@ export function parseSettingsFile(text: string): SettingsFile | null {
     format: SETTINGS_FILE_FORMAT,
     version: SETTINGS_FILE_VERSION,
     savedAt: typeof file.savedAt === "string" ? file.savedAt : "",
-    workspace: { ...normalizeWorkspaceSettings(file.workspace), plates: undefined, filaments: undefined },
+    workspace: { ...normalizeWorkspaceSettings(file.workspace), plates: undefined, platesPerRow: undefined, filaments: undefined },
     snap: normalizeSnapGrid(file.snap, DEFAULT_SNAP_GRID),
     browser: {
       theme: normalizeAppThemePreference(browser.theme),

@@ -12,6 +12,8 @@ export type WorkspaceProfile = { name: string; workspace: WorkplaneWorkspaceSett
 export const WORKSPACE_PROFILES_STORAGE_KEY = "layerling.workspaceProfiles";
 export const MAX_WORKSPACE_PROFILES = 12;
 export const MAX_WORKSPACE_PROFILE_NAME = 40;
+/** Sent on window after the profiles were written, so an open list (settings window) reads them again. */
+export const WORKSPACE_PROFILES_CHANGED_EVENT = "layerling:workspace-profiles-changed";
 
 export function normalizeWorkspaceProfileName(value: unknown): string {
   return typeof value === "string" ? Array.from(value.replace(/\s+/g, " ").trim()).slice(0, MAX_WORKSPACE_PROFILE_NAME).join("") : "";
@@ -50,6 +52,7 @@ export function writeWorkspaceProfiles(profiles: WorkspaceProfile[], storage: Pi
   try {
     if (profiles.length) storage.setItem(WORKSPACE_PROFILES_STORAGE_KEY, JSON.stringify(normalizeWorkspaceProfiles(profiles)));
     else storage.removeItem(WORKSPACE_PROFILES_STORAGE_KEY);
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(WORKSPACE_PROFILES_CHANGED_EVENT));
     return true;
   } catch {
     return false;
