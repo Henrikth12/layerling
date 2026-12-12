@@ -75,6 +75,7 @@ import { pattiesSettingsInput, normalizePatties } from "@/lib/pattiesSettings";
 import { CAGED_LADDER_KEYS, CAGED_LADDER_LIMITS } from "@/lib/cagedLadder";
 import { ENTRY_STAIRS_KEYS, ENTRY_STAIRS_LIMITS, ENTRY_STAIRS_RAILINGS, ENTRY_STAIRS_STYLES } from "@/lib/entryStairs";
 import { WINDOW_FRAME_MAX_BAR, WINDOW_FRAME_MAX_CELLS, WINDOW_FRAME_MIN_BAR } from "@/lib/windowFrameLayout";
+import { normalizeTextEdge } from "@/lib/textEdge";
 import { isPipeClampScrewSize, MAX_PIPE_CLAMP_DIAMETER, MAX_PIPE_CLAMP_GAP, MAX_PIPE_CLAMP_PLAY, MAX_PIPE_CLAMP_SCREW_ROWS, MIN_PIPE_CLAMP_SCREW_ROWS, MAX_PIPE_CLAMP_WALL, MIN_PIPE_CLAMP_DIAMETER, MIN_PIPE_CLAMP_GAP, MIN_PIPE_CLAMP_PLAY, MIN_PIPE_CLAMP_WALL } from "@/lib/pipeClampPlan";
 import type { PortProfile } from "@/types/layerling";
 
@@ -925,6 +926,14 @@ export function normalizeShapeCustomizations(value: unknown, fallback: ShapeCust
       entry.textFlipped = typeof source.textFlipped === "boolean" ? source.textFlipped : fallbackEntry?.textFlipped;
       // Kerning (#1297): new texts have it on, so only an "off" saved as a default means anything; true and false are both kept.
       entry.textKerning = typeof source.textKerning === "boolean" ? source.textKerning : fallbackEntry?.textKerning;
+      // Spacing, letter width, column, full circle, stretch and letter edge: left out by "Save as default" until Antigravity round 37.
+      // The ranges are the ones a .lyl file is checked against (lylProject.ts).
+      entry.textSpacing = optionalShapeNumber(source.textSpacing, fallbackEntry?.textSpacing, -50, 300);
+      entry.textLetterWidth = optionalShapeNumber(source.textLetterWidth, fallbackEntry?.textLetterWidth, 25, 400);
+      entry.textVertical = typeof source.textVertical === "boolean" ? source.textVertical : fallbackEntry?.textVertical;
+      entry.textFullCircle = typeof source.textFullCircle === "boolean" ? source.textFullCircle : fallbackEntry?.textFullCircle;
+      entry.textStretch = typeof source.textStretch === "boolean" ? source.textStretch : fallbackEntry?.textStretch;
+      entry.textEdge = source.textEdge === undefined ? fallbackEntry?.textEdge : normalizeTextEdge(source.textEdge) ?? fallbackEntry?.textEdge;
       entry.textRadius = optionalShapeNumber(source.textRadius, fallbackEntry?.textRadius, 5, 500);
       entry.textSize = optionalShapeNumber(source.textSize, fallbackEntry?.textSize, 0.5, 200);
     }

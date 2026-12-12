@@ -776,6 +776,13 @@ export type ShapeCustomization = {
   textFlipped?: boolean;
   /** Automatic kerning (#1297); a new text has it on unless this says false. */
   textKerning?: boolean;
+  /** The text's spacing, letter width, column, full circle, stretch and letter edge, as the shape's own fields of the same names. */
+  textSpacing?: number;
+  textLetterWidth?: number;
+  textVertical?: boolean;
+  textFullCircle?: boolean;
+  textStretch?: boolean;
+  textEdge?: TextEdge;
 };
 
 export type ShapeCustomizationMap = Partial<Record<ShapeKind, ShapeCustomization>>;

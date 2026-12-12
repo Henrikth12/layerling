@@ -1990,6 +1990,13 @@ export function makeShapeFromAsset(
     textFlipped: asset.kind === "text" ? customization.textFlipped : undefined,
     // New texts are kerned (#1297); a text saved without the field keeps its spacing.
     textKerning: asset.kind === "text" ? customization.textKerning ?? true : undefined,
+    // Spacing, letter width, column, full circle, stretch and letter edge saved as the defaults (Antigravity round 37).
+    textSpacing: asset.kind === "text" ? customization.textSpacing : undefined,
+    textLetterWidth: asset.kind === "text" ? customization.textLetterWidth : undefined,
+    textVertical: asset.kind === "text" && customization.textVertical ? true : undefined,
+    textFullCircle: asset.kind === "text" && customization.textFullCircle ? true : undefined,
+    textStretch: asset.kind === "text" && customization.textStretch ? true : undefined,
+    textEdge: asset.kind === "text" && customization.textEdge ? { ...customization.textEdge } : undefined,
     steps: asset.kind === "box" ? 10 : asset.kind === "sphere" ? customization.steps ?? 24 : asset.kind === "halfSphere" || asset.kind === "paraboloid" ? customization.steps ?? 32 : asset.kind === "torus" ? customization.steps : undefined,
     torusTubeRatio: asset.kind === "torus" ? customization.torusTubeRatio ?? torusTubeRatio({ width, depth, height }) : undefined,
     // A whole, solid tube unless part of a tube or a hollow one was saved as the default.
