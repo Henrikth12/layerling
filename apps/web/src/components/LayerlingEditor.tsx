@@ -20524,6 +20524,7 @@ export function LayerlingEditor({
           ...(arrangement === "random" ? { asked: settings.randomCount } : {}),
           settings,
           ...(plan.ring ? { ring: { length: Number(plan.ring.length.toFixed(2)), onCorners: plan.ring.onCorners } } : {}),
+          ...(plan.boltCircle !== undefined ? { boltCircle: Number(plan.boltCircle.toFixed(2)) } : {}),
           ...(plan.edgeCut ? { edgeCut: { thin: plan.edgeCut.thin, wall: Number(plan.edgeCut.wall.toFixed(2)), border: plan.edgeCut.border } } : {}),
           ...(plan.centerHole ? { centerHole: plan.centerHole.index !== null } : {}),
           ...(plan.topLayer ? { topLayer: { thickness: Number(plan.topLayer.thickness.toFixed(2)), color: plan.topLayer.color } } : {}),
@@ -27816,6 +27817,7 @@ export function LayerlingEditor({
           tooMany={Boolean(holePatternPreview?.tooMany)}
           ring={holePatternPreview?.ring}
           roundFace={Boolean(holePatternPreview?.roundFace)}
+          boltCircle={holePatternPreview?.boltCircle}
           rack={holePatternPreview?.rack}
           edgeCut={holePatternPreview?.edgeCut}
           centerHole={holePatternPreview?.centerHole}
