@@ -10168,15 +10168,28 @@ export function WorkplaneViewport({
   }, [closeMeasureTools]);
 
   // Neither bar there for the measuring tools: none of them stays in hand without a button to put it down.
-  // A measuring tool or the section view taken out of the view bar in the settings goes the same way (Discussion #2645).
-  const measureToolsShown = viewBars.measureBar || (viewBars.viewBar && !viewBarHidden.has("tape") && !viewBarHidden.has("cornerRuler") && !viewBarHidden.has("protractor"));
+  // A measuring tool or the section view taken out of the view bar in the settings goes the same way (Discussion #2645),
+  // each one when its own button goes, without putting down the others.
+  const tapeShown = viewBars.measureBar || (viewBars.viewBar && !viewBarHidden.has("tape"));
+  const cornerRulerShown = viewBars.measureBar || (viewBars.viewBar && !viewBarHidden.has("cornerRuler"));
+  const protractorShown = viewBars.measureBar || (viewBars.viewBar && !viewBarHidden.has("protractor"));
   const sectionShown = viewBars.viewBar ? !viewBarHidden.has("section") : viewBars.measureBar;
   useEffect(() => {
-    if (measureToolsShown) return;
-    closeMeasureTools();
+    if (tapeShown) return;
+    setTapeToolsOpen(false);
+    setTapeActive(false);
+    leaveTapeSubModes();
+    tapePointDragRef.current = null;
+  }, [setTapeActive, tapeShown]);
+  useEffect(() => {
+    if (cornerRulerShown) return;
     cornerRulerModeRef.current = false;
     setCornerRulerMode(false);
-  }, [closeMeasureTools, measureToolsShown]);
+  }, [cornerRulerShown]);
+  useEffect(() => {
+    if (protractorShown) return;
+    setProtractorActive(false);
+  }, [protractorShown, setProtractorActive]);
   useEffect(() => {
     if (sectionShown) return;
     setSectionMeasureMode(false);
