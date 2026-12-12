@@ -50,7 +50,7 @@ describe("#40.1 get_scene and list_objects read the History view's state", () =>
     const snapshot = slice(editor, "const mcpSceneSnapshot = useCallback(", "}, [initialSnap]);");
     expect(snapshot).toContain("const currentShapes = view ? view.shapes : shapesRef.current;");
     expect(snapshot).toContain("selectedIds: view ? [] : selectedIdsRef.current");
-    expect(snapshot).toContain("platesAcrossHistory(");
+    expect(snapshot).toContain("workspaceAcrossHistory(");
   });
 
   it("list_objects lists what is shown", () => {
