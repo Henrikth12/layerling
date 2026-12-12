@@ -7,7 +7,7 @@ import { cadTreatmentLostFaces, cadTreatmentReach, TREATMENT_LOST_FACES_MESSAGE 
 import { cadFaultyEdgeIds } from "@/lib/cadFaultyEdges";
 import { treatFromOtherChainEdge } from "@/lib/cadChainStart";
 import { cornerEdgeCandidates, edgesTouchingEnds } from "@/lib/cadCornerEdges";
-import { innerCornerEdges, treatAfterInnerCorners } from "@/lib/cadInnerCorners";
+import { innerCornerEdges, openMeshEdges, treatAfterInnerCorners } from "@/lib/cadInnerCorners";
 import { cadTreatmentCrossesFaces } from "@/lib/cadCrossedFaces";
 import { OcctKernel, type OcctModuleFactory, type ShapeHandle } from "occt-wasm";
 import { assertCadKernelRunnable } from "@/lib/wasmSupport";
@@ -883,6 +883,32 @@ function combinedScope(cad: OcctKernel, parts: CadModifierMeshPart[], depth: num
   return result;
 }
 
+/**
+ * Merging the faces of one surface (simplify, unifySameDomain) can leave a body the kernel meshes with gaps: the halves of
+ * each countersink's cone of a grouped plate joined into one cone came out with a handful of triangles, so the mesh stood
+ * open along the circles it meets the plane in, and no fillet of the body got past the editor's check for gaps (Issue
+ * #2646: 139 open edges, every size refused). The body before the merge is taken when the merge is what opened its mesh.
+ */
+function withoutOpenedMesh(cad: OcctKernel, merged: ShapeHandle, unmerged: ShapeHandle) {
+  const copies: ShapeHandle[] = [];
+  const openIn = (body: ShapeHandle) => {
+    const copy = cad.copy(body);
+    copies.push(copy);
+    return openMeshEdges(cad, copy);
+  };
+  try {
+    if (cad.subShapeCount(merged, "face") > 400) return merged;
+    const open = openIn(merged);
+    if (open <= 4) return merged;
+    return openIn(unmerged) < open ? unmerged : merged;
+  } catch (error) {
+    if (isFatalKernelFault(error)) throw error;
+    return merged;
+  } finally {
+    releaseHandles(cad, copies);
+  }
+}
+
 function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guardedFuse = false): ShapeHandle {
   // Each try counts its own parts: a retry after releaseSession rebuilds them all again (Antigravity round 33).
   exactReports = [];
@@ -896,9 +922,10 @@ function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guarded
   // The repair runs on a copy: ShapeFix also rewrites the sub-shapes it
   // shares with its input, so a body it breaks would be broken for the
   // fallback below as well.
-  result = cad.fixShape(cad.copy(combined));
-  result = cad.simplify(result);
-  result = cad.unifySameDomain(result);
+  const repaired = cad.fixShape(cad.copy(combined));
+  const simplified = cad.simplify(repaired);
+  result = cad.unifySameDomain(simplified);
+  result = withoutOpenedMesh(cad, result, repaired);
   if (!cadShapeIsValid(cad, result) && cadShapeIsValid(cad, combined)) {
     // The repair can break a body that was valid to begin with: a filleted
     // text (several glyph solids with curved fillets) comes back from its

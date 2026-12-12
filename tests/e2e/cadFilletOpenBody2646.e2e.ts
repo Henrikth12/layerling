@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { OcctKernel } from "occt-wasm";
+import { positionsBoundaryEdges } from "@/lib/editorMeshCore";
 import type { CadModifierWorkerRequest, CadModifierWorkerResponse } from "@/lib/cadModifierTypes";
 
 /*
@@ -62,6 +63,11 @@ describe("rounding a single edge of a grouped body with countersinks (#2646)", (
     for (const edge of long.slice(0, 3)) {
       const preview = await ask({ type: "preview", kind: "fillet", edgeIds: [edge.id], amount: 0.3, quality: "draft", chamferAngle: 45 });
       expect(preview.type).toBe("preview");
+      if (preview.type !== "preview") continue;
+      // The editor lays a fillet on a mesh body only when its surface stays closed (#2164): the mesh must have no gaps.
+      const flat = new Float64Array(preview.indices.length * 3);
+      preview.indices.forEach((corner, at) => flat.set(preview.positions.subarray(corner * 3, corner * 3 + 3), at * 3));
+      expect(positionsBoundaryEdges(flat).length).toBe(0);
     }
   }, 300_000);
 });
