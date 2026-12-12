@@ -221,7 +221,7 @@ import { getEditorProfile, profileBooleanValue, profileToolVisible } from "@/lib
 import { simpleModeKeepsTool } from "@/lib/simpleMode";
 import { useSimpleMode } from "@/lib/useSimpleMode";
 import { meshSimplifySourcePositions, simplifiedMeshShape } from "@/lib/simplifiedMeshShape";
-import { CAD_MODIFIER_MAX_SHARP_ANGLE, CAD_WORKER_RESTARTED_MESSAGE, CAD_MODIFIER_REQUEST_TIMEOUT_MS, CAD_MODIFIER_PREPARE_TRIANGLE_LIMIT, cadModifierPrepareTimeoutMs, cadModifierTimeoutMessage, cadModifierSizeRefusal, cadModifierUserErrorMessage, cadModifierWorkerFailureMessage, cadModifierCandidateEdge, cadModifierPresetValues, cadModifierPreviewKey, defaultCadModifierTangentChain, rescueSharpAngleForEdges, selectableCadModifierEdge, type CadModifierRequestPhase } from "@/lib/cadModifierRuntime";
+import { CAD_MODIFIER_MAX_SHARP_ANGLE, CAD_WORKER_RESTARTED_MESSAGE, CAD_MODIFIER_REQUEST_TIMEOUT_MS, CAD_MODIFIER_PREPARE_TRIANGLE_LIMIT, cadModifierPrepareTimeoutMs, cadModifierShellTimeoutMs, cadModifierTimeoutMessage, cadModifierSizeRefusal, cadModifierUserErrorMessage, cadModifierWorkerFailureMessage, cadModifierCandidateEdge, cadModifierPresetValues, cadModifierPreviewKey, defaultCadModifierTangentChain, rescueSharpAngleForEdges, selectableCadModifierEdge, type CadModifierRequestPhase } from "@/lib/cadModifierRuntime";
 import { cadFaceWall, toggledFaces } from "@/lib/cadFaceWall";
 import { isThinFace, thinFacesWith } from "@/lib/cadThinFaces";
 import { createCadPreviewQueue } from "@/lib/cadPreviewQueue";
@@ -727,6 +727,8 @@ const DEBUG_STATE_NODES = process.env.NODE_ENV !== "production";
 const SYSTEM_CLIPBOARD_PREFIX = "LAYERLING/1\n";
 /** How long Ctrl+V waits for the browser's paste event before pasting as the Paste button does (#1548), in ms. */
 const PASTE_EVENT_WAIT_MS = 250;
+/** How long the AI bridge waits for a resized sketch body to be built again before the next command (Discussion #2591). */
+const SKETCH_REBUILD_WAIT_MS = 20_000;
 
 declare global {
   interface Window {
@@ -4503,6 +4505,7 @@ export function LayerlingEditor({
   const cadModifierWorkerRestartRef = useRef<() => Worker | null>(() => null);
   const lastMcpErrorRef = useRef<string | null>(null);
   const executeMcpCommandRef = useRef<((command: LayerlingMcpCommand) => Promise<unknown>) | null>(null);
+  const waitForSketchRebuildsRef = useRef<(() => Promise<void>) | null>(null);
 
   const clearCadModifierWatchdog = useCallback((requestId?: number) => {
     const active = cadModifierWatchdogRef.current;
@@ -9998,7 +10001,9 @@ export function LayerlingEditor({
     }));
     const triangleCount = partInputs.reduce((total, part) => total + (part.mesh?.faces.length ?? 0), 0);
     const profileTriangleCount = partInputs.reduce((total, part) => total + (part.profileMesh?.faces.length ?? 0), 0);
-    const profilePartCount = partInputs.filter((part) => part.profile || part.step || part.thread || part.spring || part.helicalGear || part.gridfinity || part.hirth || part.enclosure).length;
+    // An exact body sent as its BREP counts as an exact part too (Discussion #2591): a word of 7 script letters and 14
+    // holes, all BREP, had only the 30 s of a mesh-free request and timed out before it was hollowed.
+    const profilePartCount = partInputs.filter((part) => part.profile || part.brep || part.step || part.thread || part.spring || part.helicalGear || part.gridfinity || part.hirth || part.enclosure).length;
     // An outline plate's slab and a bin's letters count as a profile's segments do (#1061, #1308).
     const profileSegmentCount = partInputs.reduce((total, part) => total + (part.profile ? cadProfileSegmentCount(part.profile) : 0) + cadGridfinitySegmentCount(part.gridfinity), 0);
     const sendProfileMeshes = triangleCount + profileTriangleCount <= CAD_MODIFIER_PREPARE_TRIANGLE_LIMIT;
@@ -10183,7 +10188,9 @@ export function LayerlingEditor({
     }));
     const triangleCount = partInputs.reduce((total, part) => total + (part.mesh?.faces.length ?? 0), 0);
     const profileTriangleCount = partInputs.reduce((total, part) => total + (part.profileMesh?.faces.length ?? 0), 0);
-    const profilePartCount = partInputs.filter((part) => part.profile || part.step || part.thread || part.spring || part.helicalGear || part.gridfinity || part.hirth || part.enclosure).length;
+    // An exact body sent as its BREP counts as an exact part too (Discussion #2591): a word of 7 script letters and 14
+    // holes, all BREP, had only the 30 s of a mesh-free request and timed out before it was hollowed.
+    const profilePartCount = partInputs.filter((part) => part.profile || part.brep || part.step || part.thread || part.spring || part.helicalGear || part.gridfinity || part.hirth || part.enclosure).length;
     // An outline plate's slab and a bin's letters count as a profile's segments do (#1061, #1308).
     const profileSegmentCount = partInputs.reduce((total, part) => total + (part.profile ? cadProfileSegmentCount(part.profile) : 0) + cadGridfinitySegmentCount(part.gridfinity), 0);
     const sendProfileMeshes = !options.faces && triangleCount + profileTriangleCount <= CAD_MODIFIER_PREPARE_TRIANGLE_LIMIT;
@@ -10243,7 +10250,7 @@ export function LayerlingEditor({
     if (response.type !== "ready") {
       throw new Error("The CAD worker did not return an edge list");
     }
-    return { response, sourceParts };
+    return { response, sourceParts, prepareTimeoutMs };
   }, [postCadModifierRequestAsync]);
 
   // `lay` only computes the treated body and hands it back, without the checks and the commit: a hollow
@@ -10474,7 +10481,7 @@ export function LayerlingEditor({
     const standing = watched ? shapesRef.current.find((candidate) => candidate.id === watched.id) : undefined;
     const sourceFingerprint = watched ? projectShapesFingerprint([standing?.groupedShapes?.length && !watched.groupedShapes?.length ? standing : watched]) : "";
     const sourceProjectId = projectInfoRef.current.projectId;
-    const { response, sourceParts } = await prepareCadModifierForMcp(shape, 25);
+    const { response, sourceParts, prepareTimeoutMs } = await prepareCadModifierForMcp(shape, 25);
     const loftCavity = offset ? null : loftShellCavity(shape, thickness);
     const previewResponse = await postCadModifierRequestAsync({
       type: "preview",
@@ -10497,7 +10504,7 @@ export function LayerlingEditor({
       ...(offset?.sideways ? { offsetSideways: true } : {}),
       minDeflection: shape.cadMeshDeflection,
       sessionId: response.requestId,
-    }, [], 60000);
+    }, [], cadModifierShellTimeoutMs(prepareTimeoutMs));
     if (previewResponse.type !== "preview") {
       throw new Error("The CAD worker did not return a hollowed body");
     }
@@ -12945,6 +12952,25 @@ export function LayerlingEditor({
   const sketchRebuildBusyRef = useRef(false);
   const sketchRebuildFailedRef = useRef(new Set<string>());
   const [sketchRebuildRound, setSketchRebuildRound] = useState(0);
+  // Whether the rebuild below is held back by an open tool, for the AI bridge's wait (Discussion #2591).
+  const sketchRebuildHeldRef = useRef(false);
+  useEffect(() => {
+    sketchRebuildHeldRef.current = Boolean(projectInteractionActive || edgeModifier || shellTool || deleteFaceTool || sketchActive);
+  }, [deleteFaceTool, edgeModifier, projectInteractionActive, shellTool, sketchActive]);
+  /*
+   * Discussion #2591: a sketch body resized by the AI bridge is built again a moment later, by the effect below. A command
+   * sent at once after it (hollow_object straight after update_object set a new height) took the body as it was before
+   * the rebuild and failed ("no flat top face"). The bridge waits for that rebuild before the next command, at most
+   * SKETCH_REBUILD_WAIT_MS, and not while a tool holds the rebuild back.
+   */
+  const waitForSketchRebuilds = useCallback(async () => {
+    const pending = () => !sketchRebuildHeldRef.current && shapesRef.current.some((shape) => (sketchBodyStretch(shape) || revolveBodyStretch(shape)?.kind === "round")
+      && !sketchRebuildFailedRef.current.has(projectShapesFingerprint([shape])));
+    const until = Date.now() + SKETCH_REBUILD_WAIT_MS;
+    while ((pending() || sketchRebuildBusyRef.current) && Date.now() < until) {
+      await new Promise((resolve) => window.setTimeout(resolve, 100));
+    }
+  }, []);
   useEffect(() => {
     if (projectInteractionActive || edgeModifier || shellTool || deleteFaceTool || sketchActive || sketchRebuildBusyRef.current) return;
     const stale = shapes.find((shape) => (sketchBodyStretch(shape) || revolveBodyStretch(shape)?.kind === "round") && !sketchRebuildFailedRef.current.has(projectShapesFingerprint([shape])));
@@ -24057,7 +24083,8 @@ export function LayerlingEditor({
 
   useEffect(() => {
     executeMcpCommandRef.current = executeMcpCommand;
-  }, [executeMcpCommand]);
+    waitForSketchRebuildsRef.current = waitForSketchRebuilds;
+  }, [executeMcpCommand, waitForSketchRebuilds]);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -24132,6 +24159,7 @@ export function LayerlingEditor({
           if (command) {
             try {
               commitRefusalRef.current = null;
+              await waitForSketchRebuildsRef.current?.();
               const data = await executeMcpCommandRef.current?.(command);
               // The editor refused the change on its way in (the History view was opened meanwhile, a shape lock):
               // the command did not happen, whatever its handler built (Antigravity round 31).
