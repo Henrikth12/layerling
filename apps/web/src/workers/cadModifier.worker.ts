@@ -870,7 +870,7 @@ function combinedScope(cad: OcctKernel, parts: CadModifierMeshPart[], depth: num
       // Merging the faces of a valid union can break it, as it can after a cut (#938): an enclosure joined with a
       // screen holder made exact from a mesh came out of simplify with a broken shell, every step after it stayed
       // broken, and the group could not be chamfered at all (#1425).
-      joined = guardedFuse ? tidiedIfValid(cad, union, cadShapeIsValid) : cad.unifySameDomain(cad.simplify(union));
+      joined = guardedFuse ? tidiedIfValid(cad, union, cadShapeIsValid) : tidiedKeepingMeshClosed(cad, union);
     }
     return joined;
   };
@@ -897,16 +897,24 @@ function withoutOpenedMesh(cad: OcctKernel, merged: ShapeHandle, unmerged: Shape
     return openMeshEdges(cad, copy);
   };
   try {
-    if (cad.subShapeCount(merged, "face") > 400) return merged;
+    const faces = cad.subShapeCount(merged, "face");
+    // Nothing was merged: nothing to take back. Large bodies are not meshed twice for it.
+    if (faces > 400 || faces === cad.subShapeCount(unmerged, "face")) return merged;
     const open = openIn(merged);
     if (open <= 4) return merged;
-    return openIn(unmerged) < open ? unmerged : merged;
+    // Taken back only when it is a valid body with a closed mesh (a few stray open edges are the kernel's, #2195).
+    return cadShapeIsValid(cad, unmerged) && openIn(unmerged) <= 4 ? unmerged : merged;
   } catch (error) {
     if (isFatalKernelFault(error)) throw error;
     return merged;
   } finally {
     releaseHandles(cad, copies);
   }
+}
+
+/** The faces of a body merged (simplify, unifySameDomain), the body as it was if the merge opened its mesh (#2646). */
+function tidiedKeepingMeshClosed(cad: OcctKernel, body: ShapeHandle) {
+  return withoutOpenedMesh(cad, cad.unifySameDomain(cad.simplify(body)), body);
 }
 
 function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guardedFuse = false): ShapeHandle {
@@ -923,16 +931,14 @@ function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guarded
   // shares with its input, so a body it breaks would be broken for the
   // fallback below as well.
   const repaired = cad.fixShape(cad.copy(combined));
-  const simplified = cad.simplify(repaired);
-  result = cad.unifySameDomain(simplified);
-  result = withoutOpenedMesh(cad, result, repaired);
+  result = tidiedKeepingMeshClosed(cad, repaired);
   if (!cadShapeIsValid(cad, result) && cadShapeIsValid(cad, combined)) {
     // The repair can break a body that was valid to begin with: a filleted
     // text (several glyph solids with curved fillets) comes back from its
     // stored BREP valid, and fixShape turns it invalid, so a second edge
     // treatment on it failed. Keep the body as it was.
     try {
-      const untouched = cad.unifySameDomain(cad.simplify(combined));
+      const untouched = tidiedKeepingMeshClosed(cad, combined);
       result = cadShapeIsValid(cad, untouched) ? untouched : combined;
     } catch (error) {
       if (isKernelMemoryFault(error)) throw error;
