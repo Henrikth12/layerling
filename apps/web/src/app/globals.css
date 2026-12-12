@@ -815,7 +815,6 @@ button {
 .dashboard-shell {
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
   /* The visible height (darkwingbreydin, forum 628399): 100vh on an iPad counts Safari's bars as page, so the end of the
      scrolling page lay under them and the bin of the lowest design could not be reached in landscape. */
   height: 100dvh;
