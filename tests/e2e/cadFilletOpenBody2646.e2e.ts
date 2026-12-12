@@ -71,3 +71,32 @@ describe("rounding a single edge of a grouped body with countersinks (#2646)", (
     }
   }, 300_000);
 });
+
+describe("the same body as the editor sends it: the plate, its pocket and ten countersinks as parts (#2646)", () => {
+  it("rounds a long outer edge and leaves the surface closed", async () => {
+    vi.stubGlobal("WebAssembly", WebAssembly);
+    await import("@/workers/cadModifier.worker");
+    const revive = (_key: string, value: unknown) => {
+      const typed = value as { __t?: string; d?: number[] } | null;
+      if (typed && typeof typed === "object" && typed.__t === "Float32Array") return Float32Array.from(typed.d as number[]);
+      if (typed && typeof typed === "object" && typed.__t === "Uint32Array") return Uint32Array.from(typed.d as number[]);
+      return value;
+    };
+    const message = JSON.parse(gunzipSync(readFileSync(join(__dirname, "../fixtures/grouped-countersinks-2646-prepare.json.gz"))).toString("utf8"), revive);
+    const ready = await ask({ type: "prepare", parts: message.parts, sharpAngle: 25 });
+    if (ready.type !== "ready") throw new Error(`not ready: ${JSON.stringify(ready).slice(0, 200)}`);
+    const long = ready.edges.filter((edge) => {
+      const p = edge.points;
+      return Math.hypot(p[0] - p[p.length - 3], p[1] - p[p.length - 2], p[2] - p[p.length - 1]) > 60;
+    });
+    expect(long.length).toBeGreaterThan(1);
+    for (const edge of long.slice(0, 2)) {
+      const preview = await ask({ type: "preview", kind: "fillet", edgeIds: [edge.id], amount: 0.5, quality: "standard", chamferAngle: 45 });
+      expect(preview.type).toBe("preview");
+      if (preview.type !== "preview") continue;
+      const flat = new Float64Array(preview.indices.length * 3);
+      preview.indices.forEach((corner, at) => flat.set(preview.positions.subarray(corner * 3, corner * 3 + 3), at * 3));
+      expect(positionsBoundaryEdges(flat).length).toBe(0);
+    }
+  }, 300_000);
+});

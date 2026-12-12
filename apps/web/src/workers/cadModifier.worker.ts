@@ -520,7 +520,8 @@ const PLANAR_FACE_TRIANGLE_LIMIT = 6000;
  */
 function reconstructMeshSolid(cad: OcctKernel, part: CadModifierMeshPart) {
   // Make exact may find what the edge tool, with its smaller limits, left as a mesh: it does not take the kept one.
-  const key = meshSolidKey(part);
+  // Holes cut as facets (the second try of a body whose exact cut meshed with gaps) are neither taken from nor kept in it.
+  const key = facetedHolesTry && part.hole ? null : meshSolidKey(part);
   const kept = key === null ? undefined : meshSolids.get(key);
   if (key !== null && kept !== undefined && (!exactRequested || kept.report)) {
     try {
@@ -594,6 +595,13 @@ const EXACT_REQUEST_BUDGET_MS = 90000;
 let exactRequested = false;
 let exactReports: CadModifierExactReport[] = [];
 /**
+ * Second try of a body whose cut by exact holes meshes with gaps: the holes of mesh parts stay facets, as before exact
+ * rebuilds existed (#2646: the cones of ten countersinks came out of the cut with ellipse rims and a handful of triangles).
+ */
+let facetedHolesTry = false;
+/** Facets are a face each: a body cut that way is taken up to this many faces (ten countersinks came to 896). */
+const FACETED_HOLES_MAX_FACES = 3000;
+/**
  * Mesh parts of this prepare rebuilt from their triangles without an exact report that kept a face per triangle
  * (facetedMeshSolid): their faces are facets, not the body's faces. An exact part (profile, thread, STEP...) that fell
  * back to its mesh, or a group whose exact union failed, can land here; picking "a face" on it would take a facet
@@ -655,6 +663,7 @@ function exactReportOf(report: ExactMeshReport): CadModifierExactReport {
  * flat faces are built whole below) or it does not come out as a valid solid.
  */
 function exactMeshSolid(cad: OcctKernel, part: CadModifierMeshPart): { solid: ShapeHandle; report: CadModifierExactReport } | null {
+  if (facetedHolesTry && part.hole && !exactRequested) return null;
   const limit = exactRequested ? EXACT_REQUEST_TRIANGLE_LIMIT : EXACT_MESH_TRIANGLE_LIMIT;
   if (!part.positions || !part.indices || part.indices.length / 3 > limit) return null;
   try {
@@ -965,6 +974,38 @@ function reconstructParts(cad: OcctKernel, parts: CadModifierMeshPart[], guarded
  * failed attempt's handles are all that is in the arena and can go.
  */
 function reconstructPartsWithFallback(cad: OcctKernel, parts: CadModifierMeshPart[]) {
+  const first = reconstructPartsWithExactFallback(cad, parts);
+  const holes = parts.filter((part) => part.hole && part.positions && part.indices);
+  if (holes.length === 0 || exactRequested || cad.subShapeCount(first, "face") > 400) return first;
+  const copies: ShapeHandle[] = [];
+  const openIn = (body: ShapeHandle) => {
+    const copy = cad.copy(body);
+    copies.push(copy);
+    return openMeshEdges(cad, copy);
+  };
+  try {
+    // A few stray open edges are the kernel's (#2195); more say the cut left faces that do not mesh to meet (#2646).
+    if (openIn(first) <= 4) return first;
+    const keptReports = exactReports;
+    const keptFaceted = facetedMeshSolids;
+    facetedHolesTry = true;
+    try {
+      const second = reconstructPartsWithExactFallback(cad, parts);
+      if (cadShapeIsValid(cad, second) && cad.subShapeCount(second, "face") <= FACETED_HOLES_MAX_FACES && openIn(second) <= 4) return second;
+    } catch (error) {
+      if (isFatalKernelFault(error)) throw error;
+    } finally {
+      facetedHolesTry = false;
+    }
+    exactReports = keptReports;
+    facetedMeshSolids = keptFaceted;
+    return first;
+  } finally {
+    releaseHandles(cad, copies);
+  }
+}
+
+function reconstructPartsWithExactFallback(cad: OcctKernel, parts: CadModifierMeshPart[]) {
   exactProfileBodiesUsed = 0;
   try {
     return reconstructParts(cad, parts);
