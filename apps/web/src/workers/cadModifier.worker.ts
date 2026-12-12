@@ -351,6 +351,9 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
   if (part.primitive) {
     return reconstructPrimitiveSolid(cad, part.primitive);
   }
+  // An exact try that fails leaves its edges, wires and faces behind for the whole session (a thread about 500
+  // handles, a helical gear about 590): handles made since here belong to this part's tries only.
+  const mark = cad.checkpoint();
   if (part.profile) {
     try {
       const solid = reconstructProfileSolid(cad, part.profile);
@@ -360,6 +363,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
       // Without its mesh (too dense to send) there is nothing to fall back on;
       // with it, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This shape could not be rebuilt as an exact CAD body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -377,6 +382,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This thread could not be built as an exact body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -394,6 +401,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This spring could not be built as an exact body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -411,6 +420,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This gear could not be built as an exact body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -428,6 +439,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This Hirth joint could not be built as an exact body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -445,6 +458,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This ${ENCLOSURE_PART_NAMES[part.enclosure.kind]} could not be built as an exact body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -462,6 +477,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This Gridfinity part could not be built as an exact body, and its mesh is too dense for edge treatment. ${reason}`.trim());
@@ -478,6 +495,8 @@ function reconstructSolid(cad: OcctKernel, part: CadModifierMeshPart) {
     } catch (error) {
       // As for a profile: with its mesh along, the part goes the way it always went.
       if (isFatalKernelFault(error)) throw error;
+      // What the failed try made is let go before the next way is taken: nothing of it is kept.
+      releaseSince(cad, mark);
       if (!part.positions || !part.indices) {
         const reason = error instanceof Error ? error.message : String(error ?? "");
         throw new Error(`This imported STEP body could not be restored for edge treatment, and its mesh is too dense to use instead. ${reason}`.trim());
